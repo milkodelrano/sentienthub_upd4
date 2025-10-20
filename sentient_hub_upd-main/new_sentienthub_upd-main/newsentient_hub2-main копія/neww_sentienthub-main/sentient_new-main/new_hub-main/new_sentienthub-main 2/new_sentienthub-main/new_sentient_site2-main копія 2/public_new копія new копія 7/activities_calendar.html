@@ -1,0 +1,4294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Activities Calendar - Sentient Hub</title>
+    <link rel="icon" type="image/svg+xml" href="images/png2.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="images/png2.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-overflow-scrolling: touch;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-perspective: 1000;
+            perspective: 1000;
+        }
+        
+        :root {
+            --primary-bg: #f8fafc;
+            --secondary-bg: rgba(255, 255, 255, 0.7);
+            --accent-bg: rgba(255, 255, 255, 0.5);
+            --primary-text: #1e293b;
+            --secondary-text: #475569;
+            --accent-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --border-color: rgba(255, 255, 255, 0.2);
+            --calendar-bg: #ffffff;
+            --calendar-border: #e2e8f0;
+            --event-primary: #3b82f6;
+            --event-secondary: #8b5cf6;
+            --event-success: #10b981;
+            --event-warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+            color: var(--primary-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse 60% 50% at 20% 30%, rgba(168, 85, 247, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse 80% 60% at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 80% at 40% 80%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Dark Theme */
+        body.dark-theme {
+            --primary-bg: #0f1419;
+            --secondary-bg: rgba(26, 26, 26, 0.8);
+            --accent-bg: rgba(40, 40, 40, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --calendar-bg: rgba(26, 26, 26, 0.8);
+            --calendar-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme {
+            background: #0f1419 !important;
+        }
+
+        body.dark-theme::before {
+            background: 
+                radial-gradient(ellipse 80% 60% at 50% 30%, rgba(96, 165, 250, 0.14) 0%, rgba(96, 165, 250, 0.07) 40%, transparent 80%),
+                radial-gradient(ellipse 60% 80% at 30% 70%, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.06) 35%, transparent 75%),
+                radial-gradient(ellipse 70% 50% at 70% 20%, rgba(147, 197, 253, 0.09) 0%, rgba(147, 197, 253, 0.04) 30%, transparent 70%);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 
+                0 4px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover svg {
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+            transform: scale(1.05);
+        }
+
+        .logo svg path {
+            fill: rgba(30, 41, 59, 0.8);
+            transition: fill 0.3s ease;
+        }
+
+        .logo:hover svg path {
+            fill: rgba(30, 41, 59, 1);
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-text);
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--secondary-text);
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-item a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-item a:hover,
+        .nav-item a.active {
+            color: var(--primary-text);
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-item a.active::after,
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        .new-badge {
+            color: #3b82f6;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 2px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-left: 6px;
+            animation: new-pulse 3s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes new-pulse {
+            0%, 100% {
+                background: rgba(59, 130, 246, 0.1);
+                border-color: rgba(59, 130, 246, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                background: rgba(59, 130, 246, 0.2);
+                border-color: rgba(59, 130, 246, 0.5);
+                transform: scale(1.05);
+            }
+        }
+
+        body.dark-theme .new-badge {
+            color: #3b82f6 !important;
+            background: rgba(59, 130, 246, 0.15) !important;
+            border: 1px solid rgba(59, 130, 246, 0.3) !important;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.2) !important;
+        }
+
+        body.dark-theme .new-badge:hover {
+            background: rgba(59, 130, 246, 0.25) !important;
+            border-color: rgba(59, 130, 246, 0.5) !important;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3) !important;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .theme-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover .theme-icon {
+            transform: rotate(20deg);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            left: -280px;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2000;
+            transition: left 0.3s ease;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-nav.active {
+            left: 0;
+        }
+
+        .sidebar-nav-header {
+            padding: 30px 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sidebar-nav-close {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            margin-left: auto;
+        }
+
+        .sidebar-nav-close:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .sidebar-nav-menu {
+            padding: 20px 0 80px 0;
+            list-style: none;
+        }
+
+        .sidebar-nav-item {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav-item a:hover,
+        .sidebar-nav-item a.active {
+            color: var(--primary-text);
+            background: rgba(255, 255, 255, 0.3);
+            border-left-color: var(--accent-color);
+        }
+
+        .sidebar-nav-item a::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sidebar-nav-item:nth-child(1) a::before {
+            content: '📰';
+        }
+
+        .sidebar-nav-item:nth-child(2) a::before {
+            content: '👥';
+        }
+
+        .sidebar-nav-item:nth-child(3) a::before {
+            content: '📅';
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 0 25px;
+        }
+
+        .sidebar-theme-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--secondary-text);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-theme-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--primary-text);
+            transform: translateY(-1px);
+        }
+
+        .sidebar-theme-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-theme-text {
+            font-size: 0.875rem;
+        }
+
+        /* Dark theme sidebar styles */
+        body.dark-theme .sidebar-nav {
+            background: rgba(15, 15, 15, 0.95) !important;
+            backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 
+                4px 0 32px rgba(0, 0, 0, 0.8),
+                inset -1px 0 0 rgba(255, 255, 255, 0.05) !important;
+        }
+
+        body.dark-theme .sidebar-nav-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        body.dark-theme .sidebar-nav-item a:hover,
+        body.dark-theme .sidebar-nav-item a.active {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-left-color: rgba(147, 197, 253, 0.8) !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .sidebar-nav-item a {
+            color: #d1d5db !important;
+        }
+
+        body.dark-theme .sidebar-theme-btn {
+            background: rgba(15, 15, 15, 0.8) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #d1d5db !important;
+        }
+
+        body.dark-theme .sidebar-theme-btn:hover {
+            background: rgba(30, 30, 30, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+        }
+
+        .dark-theme .sidebar-nav-close {
+            background: rgba(30, 30, 30, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+            color: #ffffff !important;
+        }
+
+        .dark-theme .sidebar-nav-close:hover {
+            background: rgba(40, 40, 40, 0.95) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* Dark theme header styles */
+        body.dark-theme .header {
+            background: rgba(15, 15, 15, 0.95) !important;
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+        }
+
+        body.dark-theme .nav-item a {
+            color: #d1d5db !important;
+        }
+
+        body.dark-theme .nav-item a:hover,
+        body.dark-theme .nav-item a.active {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .nav-item a::after {
+            background: #ffffff !important;
+        }
+
+        html.dark-theme .theme-toggle,
+        body.dark-theme .theme-toggle {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        html.dark-theme .theme-toggle:hover,
+        body.dark-theme .theme-toggle:hover {
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        body.dark-theme .logo {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.15),
+                0 0 4px rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(6px);
+        }
+
+        body.dark-theme .logo:hover {
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 
+                0 1px 4px rgba(0, 0, 0, 0.25),
+                0 0 6px rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-theme .logo svg {
+            filter: drop-shadow(0 0 8px rgba(148, 163, 184, 0.4));
+        }
+
+        body.dark-theme .logo:hover svg {
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+        }
+
+        body.dark-theme .logo svg path {
+            fill: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .logo:hover svg path {
+            fill: rgba(255, 255, 255, 1);
+        }
+
+        /* Dark theme brand text styles */
+        body.dark-theme .brand-name {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .brand-subtitle {
+            color: #ffffff !important;
+        }
+
+        /* Dark theme current month text */
+        body.dark-theme .current-month {
+            color: #ffffff !important;
+        }
+
+        /* Mobile Navigation Toggle */
+        .mobile-nav-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hide mobile nav toggle on desktop */
+        @media (min-width: 769px) {
+            .mobile-nav-toggle {
+                display: none !important;
+            }
+        }
+
+        .mobile-nav-toggle:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .mobile-nav-icon {
+            font-size: 20px;
+            color: var(--primary-text);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-nav-toggle:hover .mobile-nav-icon {
+            transform: rotate(90deg);
+        }
+
+        /* Dark theme calendar subtitle text */
+        body.dark-theme .calendar-subtitle {
+            color: #e2e8f0 !important;
+        }
+
+        /* Dark theme for mobile nav toggle */
+        body.dark-theme .mobile-nav-toggle {
+            background: rgba(30, 30, 30, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-theme .mobile-nav-toggle:hover {
+            background: rgba(40, 40, 40, 0.95);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-theme .mobile-nav-icon {
+            color: #ffffff !important;
+        }
+
+        /* Dark theme calendar day numbers */
+        body.dark-theme .day-number {
+            color: #f1f5f9 !important;
+        }
+
+
+
+        /* Dark theme calendar styles */
+        body.dark-theme .calendar-container {
+            background: rgba(26, 26, 26, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8) !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+
+        body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, #60a5fa, #a78bfa) !important;
+            border: 2px solid rgba(26, 26, 26, 0.8) !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+            transform: scaleY(1.1) !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+            transform: scaleY(1.2) !important;
+        }
+
+        body.dark-theme .calendar-day {
+            background: rgba(26, 26, 26, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+
+        body.dark-theme .calendar-day:hover {
+            background: rgba(40, 40, 40, 0.8) !important;
+        }
+
+        body.dark-theme .calendar-day.other-month {
+            background: rgba(40, 40, 40, 0.8) !important;
+            color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        body.dark-theme .calendar-day-header {
+            background: rgba(40, 40, 40, 0.8) !important;
+            color: var(--text-secondary) !important;
+        }
+
+        body.dark-theme .calendar-nav-btn {
+            background: rgba(26, 26, 26, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: var(--text-primary) !important;
+        }
+
+        body.dark-theme .calendar-nav-btn:hover {
+            background: rgba(40, 40, 40, 0.8) !important;
+        }
+
+        body.dark-theme .calendar-nav-btn:disabled,
+        body.dark-theme .calendar-nav-btn.disabled {
+            opacity: 0.5 !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+        }
+
+        body.dark-theme .calendar-nav-btn:disabled:hover,
+        body.dark-theme .calendar-nav-btn.disabled:hover {
+            background: rgba(26, 26, 26, 0.8) !important;
+            transform: none !important;
+        }
+
+        /* Dark theme modal text - make white */
+        body.dark-theme .event-title {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .event-details {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .event-detail {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .event-description {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .event-modal-content {
+            background: rgba(26, 26, 26, 0.95) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        body.dark-theme .filter-btn {
+            background: rgba(26, 26, 26, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: var(--text-primary) !important;
+        }
+
+        body.dark-theme .filter-btn:hover {
+            background: rgba(40, 40, 40, 0.8) !important;
+        }
+
+        body.dark-theme .filter-btn.active {
+            background: var(--event-primary) !important;
+            color: white !important;
+        }
+
+        /* Dark theme for calendar titles - same as index.html */
+        body.dark-theme .calendar-title {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 20%, #e2e8f0 40%, #cbd5e1 60%, #94a3b8 80%, #ffffff 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: enhanced-gradient-flow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            letter-spacing: -0.02em;
+        }
+
+
+
+        /* Enhanced gradient flow animation - same as index.html */
+        @keyframes enhanced-gradient-flow {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 25%;
+            }
+            50% {
+                background-position: 100% 75%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Calendar Styles */
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .calendar-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #94a3b8 0%, #64748b 25%, #475569 50%, #64748b 75%, #94a3b8 100%);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: enhanced-gradient-flow 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            letter-spacing: -0.02em;
+        }
+
+        .calendar-subtitle {
+            font-size: 1.25rem;
+            color: var(--secondary-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calendar-container {
+            background: var(--calendar-bg);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--calendar-border);
+            width: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .calendar-scroll-wrapper {
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #3b82f6 rgba(0, 0, 0, 0.1);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .calendar-scroll-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--calendar-border), transparent);
+        }
+
+        /* Force scrollbar visibility on all devices */
+        .calendar-scroll-wrapper {
+            scrollbar-width: auto !important;
+            -ms-overflow-style: scrollbar !important;
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar {
+            display: block !important;
+            -webkit-appearance: none !important;
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar {
+            height: 16px;
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 0 20px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            border: 2px solid var(--calendar-bg);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            transform: scaleY(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(90deg, #1d4ed8, #6d28d9);
+            transform: scaleY(1.2);
+        }
+
+        .calendar-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .calendar-nav-btn {
+            background: var(--accent-bg);
+            border: 1px solid var(--calendar-border);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary-text);
+            font-weight: 500;
+        }
+
+        .calendar-nav-btn:hover {
+            background: var(--secondary-bg);
+            transform: translateY(-2px);
+        }
+
+        .calendar-nav-btn:disabled,
+        .calendar-nav-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .calendar-nav-btn:disabled:hover,
+        .calendar-nav-btn.disabled:hover {
+            background: var(--calendar-bg);
+            transform: none;
+        }
+
+        .current-month {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-text);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--accent-bg);
+            border: 1px solid var(--calendar-border);
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary-text);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--event-primary);
+            color: white;
+            border-color: var(--event-primary);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--calendar-border);
+            border-radius: 16px;
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            min-width: 1800px;
+        }
+
+        .calendar-scroll-wrapper {
+            overflow-x: auto;
+            overflow-y: visible;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar-track {
+            background: var(--accent-bg);
+            border-radius: 4px;
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: var(--calendar-border);
+            border-radius: 4px;
+        }
+
+        .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-text);
+        }
+
+        @media (max-width: 1400px) {
+            .calendar-grid {
+                min-width: 1600px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .calendar-grid {
+                min-width: 1400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                min-width: 1200px;
+            }
+            
+            .calendar-day {
+                min-height: 80px;
+                padding: 0.5rem;
+            }
+            
+            .day-number {
+                font-size: 0.9rem;
+            }
+            
+            .event {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .calendar-grid {
+                min-width: 1000px;
+            }
+            
+            .calendar-day {
+                min-height: 60px;
+                padding: 0.4rem;
+            }
+            
+            .day-number {
+                font-size: 0.8rem;
+            }
+            
+            .event {
+                font-size: 0.65rem;
+                padding: 0.15rem 0.3rem;
+            }
+        }
+
+        /* October 2025 positioning - starts on Wednesday */
+        .calendar-day:nth-child(1) { grid-column: 3; } /* October 1st - Wednesday */
+        .calendar-day:nth-child(2) { grid-column: 4; } /* October 2nd - Thursday */
+        .calendar-day:nth-child(3) { grid-column: 5; } /* October 3rd - Friday */
+        .calendar-day:nth-child(4) { grid-column: 6; } /* October 4th - Saturday */
+        .calendar-day:nth-child(5) { grid-column: 7; } /* October 5th - Sunday */
+        .calendar-day:nth-child(6) { grid-column: 1; } /* October 6th - Monday */
+        .calendar-day:nth-child(7) { grid-column: 2; } /* October 7th - Tuesday */
+        .calendar-day:nth-child(8) { grid-column: 3; } /* October 8th - Wednesday */
+        .calendar-day:nth-child(9) { grid-column: 4; } /* October 9th - Thursday */
+        .calendar-day:nth-child(10) { grid-column: 5; } /* October 10th - Friday */
+        .calendar-day:nth-child(11) { grid-column: 6; } /* October 11th - Saturday */
+        .calendar-day:nth-child(12) { grid-column: 7; } /* October 12th - Sunday */
+        .calendar-day:nth-child(13) { grid-column: 1; } /* October 13th - Monday */
+        .calendar-day:nth-child(14) { grid-column: 2; } /* October 14th - Tuesday */
+        .calendar-day:nth-child(15) { grid-column: 3; } /* October 15th - Wednesday */
+        .calendar-day:nth-child(16) { grid-column: 4; } /* October 16th - Thursday */
+        .calendar-day:nth-child(17) { grid-column: 5; } /* October 17th - Friday */
+        .calendar-day:nth-child(18) { grid-column: 6; } /* October 18th - Saturday */
+        .calendar-day:nth-child(19) { grid-column: 7; } /* October 19th - Sunday */
+        .calendar-day:nth-child(20) { grid-column: 1; } /* October 20th - Monday */
+        .calendar-day:nth-child(21) { grid-column: 2; } /* October 21st - Tuesday */
+        .calendar-day:nth-child(22) { grid-column: 3; } /* October 22nd - Wednesday */
+        .calendar-day:nth-child(23) { grid-column: 4; } /* October 23rd - Thursday */
+        .calendar-day:nth-child(24) { grid-column: 5; } /* October 24th - Friday */
+        .calendar-day:nth-child(25) { grid-column: 6; } /* October 25th - Saturday */
+        .calendar-day:nth-child(26) { grid-column: 7; } /* October 26th - Sunday */
+        .calendar-day:nth-child(27) { grid-column: 1; } /* October 27th - Monday */
+        .calendar-day:nth-child(28) { grid-column: 2; } /* October 28th - Tuesday */
+        .calendar-day:nth-child(29) { grid-column: 3; } /* October 29th - Wednesday */
+        .calendar-day:nth-child(30) { grid-column: 4; } /* October 30th - Thursday */
+        .calendar-day:nth-child(31) { grid-column: 5; } /* October 31st - Friday */
+
+        .calendar-day-header {
+            background: var(--accent-bg);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--secondary-text);
+            font-size: 0.875rem;
+        }
+
+        .calendar-day {
+            background: var(--calendar-bg);
+            min-height: 120px;
+            padding: 0.75rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background: var(--accent-bg);
+        }
+
+        .calendar-day.other-month {
+            background: var(--accent-bg);
+            color: var(--secondary-text);
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-text);
+        }
+
+        .event {
+            background: var(--event-primary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .event:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .event.secondary {
+            background: var(--event-secondary);
+        }
+
+        .event.success {
+            background: var(--event-success);
+        }
+
+        .event.warning {
+            background: var(--event-warning);
+        }
+
+        .event-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--event-primary);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        /* Event Modal */
+        .event-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .event-modal-content {
+            background: var(--calendar-bg);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--calendar-border);
+        }
+
+        .event-modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-bg);
+            border: 1px solid var(--calendar-border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--secondary-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .event-modal-close:hover {
+            background: var(--secondary-bg);
+            color: var(--primary-text);
+            transform: scale(1.1);
+        }
+
+        .event-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-text);
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .event-details {
+            margin-bottom: 2rem;
+            background: var(--accent-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .event-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-text);
+            font-size: 1rem;
+        }
+
+        .event-detail:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-description {
+            color: var(--primary-text);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            text-align: center;
+            background: var(--accent-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--event-primary);
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .event-action-btn {
+            background: var(--event-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .event-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .event-action-btn.secondary {
+            background: var(--event-secondary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--secondary-text);
+            margin-top: 4rem;
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(156, 163, 175, 0.3), 0 0 15px rgba(156, 163, 175, 0.2);
+            backdrop-filter: blur(10px);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.4),
+                1px -1px 0 rgba(108, 117, 125, 0.4),
+                -1px 1px 0 rgba(108, 117, 125, 0.4),
+                1px 1px 0 rgba(108, 117, 125, 0.4),
+                0 0 8px rgba(156, 163, 175, 0.6);
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(156, 163, 175, 0.4), 0 0 25px rgba(156, 163, 175, 0.3);
+            background: linear-gradient(135deg, #ffffff, #f1f3f4);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.6),
+                1px -1px 0 rgba(108, 117, 125, 0.6),
+                -1px 1px 0 rgba(108, 117, 125, 0.6),
+                1px 1px 0 rgba(108, 117, 125, 0.6),
+                0 0 12px rgba(156, 163, 175, 0.8);
+        }
+
+        .chat-popup {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: var(--secondary-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .chat-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .chat-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            color: var(--success-color);
+        }
+
+        .chat-body {
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chat-actions {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chat-btn {
+            background: rgba(139, 157, 195, 0.1);
+            color: var(--accent-color);
+            border: 1px solid rgba(139, 157, 195, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:hover {
+            background: rgba(139, 157, 195, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        /* Dark theme for chat */
+        body.dark-theme .chat-toggle {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            color: #9ca3af;
+            box-shadow: 0 4px 20px rgba(156, 163, 175, 0.3), 0 0 15px rgba(156, 163, 175, 0.2);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.4),
+                1px -1px 0 rgba(108, 117, 125, 0.4),
+                -1px 1px 0 rgba(108, 117, 125, 0.4),
+                1px 1px 0 rgba(108, 117, 125, 0.4),
+                0 0 8px rgba(156, 163, 175, 0.6);
+        }
+
+        body.dark-theme .chat-toggle:hover {
+            background: linear-gradient(135deg, #ffffff, #f1f3f4);
+            box-shadow: 0 8px 30px rgba(156, 163, 175, 0.4), 0 0 25px rgba(156, 163, 175, 0.3);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.6),
+                1px -1px 0 rgba(108, 117, 125, 0.6),
+                -1px 1px 0 rgba(108, 117, 125, 0.6),
+                1px 1px 0 rgba(108, 117, 125, 0.6),
+                0 0 12px rgba(156, 163, 175, 0.8);
+        }
+
+        body.dark-theme .chat-popup {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .chat-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .chat-avatar {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark-theme .chat-info h3 {
+            color: #f1f5f9;
+        }
+
+        body.dark-theme .chat-status {
+            color: #10b981;
+        }
+
+        body.dark-theme .chat-message {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        body.dark-theme .chat-actions {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .chat-btn {
+            background: rgba(139, 157, 195, 0.1);
+            color: #cbd5e1;
+            border: 1px solid rgba(139, 157, 195, 0.2);
+        }
+
+        body.dark-theme .chat-btn:hover {
+            background: rgba(139, 157, 195, 0.2);
+            border-color: #cbd5e1;
+        }
+
+
+
+        /* Mobile scrollbar visibility fixes */
+        @media (max-width: 768px) {
+            .calendar-scroll-wrapper {
+                overflow-x: scroll !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: auto !important;
+                -ms-overflow-style: scrollbar !important;
+            }
+            
+            .calendar-scroll-wrapper::-webkit-scrollbar {
+                height: 14px !important;
+                display: block !important;
+                -webkit-appearance: none !important;
+            }
+
+            /* Mobile calendar grid - make it scrollable */
+            .calendar-grid {
+                min-width: 1000px !important;
+                width: max-content !important;
+            }
+
+            /* Mobile Chat Responsive Styles */
+            .chat-widget {
+                bottom: 30px;
+                right: 30px;
+            }
+            
+            .chat-toggle {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 20px);
+                max-width: 380px;
+                height: 500px;
+                right: 10px;
+                bottom: 70px;
+                left: auto;
+            }
+            
+            .chat-header {
+                padding: 15px;
+            }
+            
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .chat-info h3 {
+                font-size: 14px;
+            }
+            
+            .chat-status {
+                font-size: 11px;
+            }
+            
+            .chat-body {
+                padding: 15px;
+                height: 300px;
+            }
+            
+            .chat-message {
+                padding: 10px 12px;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+            
+            .chat-actions {
+                padding: 15px;
+                gap: 8px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+            
+            .chat-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+                min-height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-nav-toggle {
+                display: flex;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .nav-container {
+                padding: 16px 20px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 16px;
+                min-height: 70px;
+                position: relative;
+                backdrop-filter: blur(20px);
+            }
+            
+            .brand-section {
+                margin-left: 0;
+                flex: 0 1 auto;
+            }
+            
+            .brand-name {
+                font-size: 20px;
+                font-weight: 700;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+            }
+            
+            .brand-subtitle {
+                font-size: 12px;
+                font-weight: 500;
+                opacity: 0.8;
+                margin-top: 2px;
+            }
+            
+            .logo {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                flex-shrink: 0;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            
+            .logo svg {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .mobile-nav-toggle, .theme-toggle {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                transition: all 0.2s ease;
+                background: rgba(255, 255, 255, 0.95);
+                border: none;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: absolute;
+            }
+            
+            .mobile-nav-toggle {
+                left: 20px;
+            }
+            
+            .theme-toggle {
+                right: 20px;
+            }
+            
+            .dark-theme .mobile-nav-toggle, .dark-theme .theme-toggle {
+                background: rgba(30, 30, 30, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            }
+            
+            .mobile-nav-toggle:hover, .theme-toggle:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                background: rgba(255, 255, 255, 0.95);
+            }
+            
+            .dark-theme .mobile-nav-toggle:hover, .dark-theme .theme-toggle:hover {
+                background: rgba(40, 40, 40, 0.95);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+            
+            .mobile-nav-icon, .theme-icon {
+                font-size: 20px;
+                line-height: 1;
+            }
+            
+            /* Mobile sidebar close button styles */
+            .sidebar-nav-close {
+                width: 35px;
+                height: 35px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                border: 1px solid rgba(255, 255, 255, 0.8);
+                box-shadow: 
+                    0 4px 12px rgba(0, 0, 0, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(10px);
+                margin-left: auto;
+            }
+            
+            .sidebar-nav-close:hover {
+                background: rgba(255, 255, 255, 0.8);
+                transform: translateY(-1px);
+                box-shadow: 
+                    0 6px 20px rgba(0, 0, 0, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 1);
+            }
+            
+            .dark-theme .sidebar-nav-close {
+                background: rgba(30, 30, 30, 0.9) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+            }
+            
+            .dark-theme .sidebar-nav-close:hover {
+                background: rgba(40, 40, 40, 0.95) !important;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .main-content {
+                padding: 20px 16px;
+            }
+
+            .calendar-header {
+                margin-bottom: 32px;
+            }
+
+            .calendar-title {
+                font-size: 32px;
+                margin-bottom: 12px;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+            }
+
+            .calendar-subtitle {
+                font-size: 16px;
+                line-height: 1.5;
+                opacity: 0.8;
+            }
+
+            .calendar-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+                margin-bottom: 24px;
+            }
+
+            .calendar-nav {
+                justify-content: space-between;
+                background: var(--accent-bg);
+                border-radius: 16px;
+                padding: 8px;
+                border: 1px solid var(--calendar-border);
+            }
+
+            .filter-section {
+                justify-content: center;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .calendar-nav-btn {
+                padding: 12px 16px;
+                font-size: 16px;
+                min-width: 48px;
+                min-height: 48px;
+                border-radius: 12px;
+                font-weight: 600;
+                background: var(--secondary-bg);
+                border: 1px solid var(--calendar-border);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .calendar-nav-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .current-month {
+                font-size: 18px;
+                font-weight: 700;
+                padding: 12px 20px;
+                background: transparent;
+                border-radius: 12px;
+                border: none;
+                text-align: center;
+                flex: 1;
+                margin: 0 8px;
+            }
+
+            .filter-btn {
+                padding: 12px 16px;
+                font-size: 14px;
+                min-height: 44px;
+                border-radius: 12px;
+                font-weight: 600;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                border: 2px solid transparent;
+            }
+
+            .filter-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .filter-btn.active {
+                border-color: var(--event-primary);
+                box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.1);
+            }
+
+            .calendar-container {
+                padding: 20px 16px;
+                margin: 0;
+                border-radius: 20px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                width: 100%;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+
+            .calendar-scroll-wrapper {
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: #3b82f6 rgba(0, 0, 0, 0.1);
+                margin: 0 -16px;
+                padding: 0 16px 20px 16px;
+                position: relative;
+            }
+
+            .calendar-scroll-wrapper::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--calendar-border), transparent);
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar {
+                height: 14px !important;
+                display: block !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.2) !important;
+                border-radius: 7px !important;
+                margin: 0 12px !important;
+                border: 2px solid rgba(0, 0, 0, 0.1) !important;
+                box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.1) !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+                border-radius: 7px !important;
+                border: 2px solid var(--calendar-bg) !important;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2) !important;
+                transition: all 0.3s ease !important;
+                min-width: 50px !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+                transform: scaleY(1.1) !important;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+                background: linear-gradient(90deg, #1d4ed8, #6d28d9) !important;
+                transform: scaleY(1.2) !important;
+            }
+
+            /* Force scrollbar to always be visible on mobile */
+            .calendar-scroll-wrapper {
+                scrollbar-width: auto !important;
+                -ms-overflow-style: scrollbar !important;
+            }
+
+            .calendar-grid {
+                gap: 1px;
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+                width: 100%;
+                box-sizing: border-box;
+                min-width: 350px;
+            }
+
+            .calendar-day {
+                min-height: 60px;
+                padding: 8px 4px;
+                font-size: 12px;
+                background: var(--calendar-bg);
+                border: none;
+                transition: all 0.2s ease;
+                position: relative;
+            }
+
+            .calendar-day:hover {
+                background: var(--secondary-bg);
+                transform: scale(1.02);
+            }
+
+            .day-number {
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 4px;
+                color: var(--primary-text);
+            }
+
+            .event {
+                font-size: 10px;
+                padding: 3px 4px;
+                margin-bottom: 2px;
+                border-radius: 4px;
+                line-height: 1.2;
+                white-space: normal;
+                word-wrap: break-word;
+                max-width: 100%;
+                font-weight: 600;
+                transition: all 0.2s ease;
+                display: block;
+                overflow: visible;
+            }
+
+            .event:hover {
+                transform: none;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .calendar-day-header {
+                font-size: 14px;
+                padding: 16px 8px;
+                font-weight: 700;
+                background: var(--accent-bg);
+                color: var(--primary-text);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .chat-popup {
+                width: 320px;
+                right: -60px;
+            }
+
+            .chat-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile scrollbar visibility fixes for small screens */
+        @media (max-width: 480px) {
+            .calendar-scroll-wrapper {
+                overflow-x: scroll !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: auto !important;
+                -ms-overflow-style: scrollbar !important;
+            }
+            
+            .calendar-scroll-wrapper::-webkit-scrollbar {
+                height: 12px !important;
+                display: block !important;
+                -webkit-appearance: none !important;
+            }
+
+            /* Mobile calendar grid - make it scrollable */
+            .calendar-grid {
+                min-width: 800px !important;
+                width: max-content !important;
+            }
+
+            /* Mobile Chat Responsive Styles for 480px */
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 20px);
+                max-width: 350px;
+                height: 450px;
+                right: 10px;
+                bottom: 60px;
+                left: auto;
+            }
+            
+            .chat-header {
+                padding: 12px;
+            }
+            
+            .chat-avatar {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .chat-info h3 {
+                font-size: 13px;
+            }
+            
+            .chat-status {
+                font-size: 10px;
+            }
+            
+            .chat-body {
+                padding: 12px;
+                height: 250px;
+            }
+            
+            .chat-message {
+                padding: 8px 10px;
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+            
+            .chat-actions {
+                padding: 12px;
+                gap: 6px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+            
+            .chat-btn {
+                padding: 6px 8px;
+                font-size: 11px;
+                min-height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 12px 16px;
+                min-height: 60px;
+            }
+            
+            .brand-name {
+                font-size: 18px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+            }
+            
+            .brand-subtitle {
+                font-size: 11px;
+                font-weight: 500;
+                opacity: 0.8;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+            }
+            
+            .logo svg {
+                width: 24px;
+                height: 24px;
+            }
+            
+            .mobile-nav-toggle, .theme-toggle {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+            }
+            
+            .mobile-nav-toggle {
+                left: 16px;
+            }
+            
+            .theme-toggle {
+                right: 16px;
+            }
+            
+            .mobile-nav-icon, .theme-icon {
+                font-size: 18px;
+            }
+
+            .main-content {
+                padding: 16px 12px;
+            }
+
+            .calendar-header {
+                margin-bottom: 24px;
+            }
+
+            .calendar-title {
+                font-size: 28px;
+                margin-bottom: 8px;
+                font-weight: 800;
+            }
+
+            .calendar-subtitle {
+                font-size: 14px;
+                line-height: 1.4;
+            }
+
+            .calendar-controls {
+                gap: 16px;
+                margin-bottom: 20px;
+            }
+
+            .calendar-nav {
+                padding: 6px;
+                border-radius: 12px;
+            }
+
+            .filter-section {
+                gap: 6px;
+            }
+
+            .calendar-nav-btn {
+                padding: 10px 14px;
+                font-size: 14px;
+                min-width: 44px;
+                min-height: 44px;
+                border-radius: 10px;
+            }
+
+            .current-month {
+                font-size: 16px;
+                padding: 10px 16px;
+                margin: 0 6px;
+            }
+
+            .filter-btn {
+                padding: 10px 14px;
+                font-size: 13px;
+                min-height: 40px;
+                border-radius: 10px;
+            }
+
+            .calendar-container {
+                padding: 16px 12px;
+                border-radius: 16px;
+                width: 100%;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+
+            .calendar-scroll-wrapper {
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: #3b82f6 rgba(0, 0, 0, 0.1);
+                margin: 0 -12px;
+                padding: 0 12px 18px 12px;
+                position: relative;
+            }
+
+            .calendar-scroll-wrapper::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--calendar-border), transparent);
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar {
+                height: 12px !important;
+                display: block !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.2) !important;
+                border-radius: 6px !important;
+                margin: 0 10px !important;
+                border: 2px solid rgba(0, 0, 0, 0.1) !important;
+                box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1) !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+                border-radius: 6px !important;
+                border: 2px solid var(--calendar-bg) !important;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2) !important;
+                transition: all 0.3s ease !important;
+                min-width: 40px !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+                transform: scaleY(1.1) !important;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+                background: linear-gradient(90deg, #1d4ed8, #6d28d9) !important;
+                transform: scaleY(1.2) !important;
+            }
+
+            /* Force scrollbar to always be visible on mobile */
+            .calendar-scroll-wrapper {
+                scrollbar-width: auto !important;
+                -ms-overflow-style: scrollbar !important;
+            }
+
+            .calendar-grid {
+                gap: 1px;
+                border-radius: 12px;
+                width: 100%;
+                box-sizing: border-box;
+                min-width: 450px;
+            }
+
+            .calendar-day {
+                min-height: 70px;
+                padding: 10px 6px;
+                font-size: 13px;
+            }
+
+            .day-number {
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 6px;
+            }
+
+            .event {
+                font-size: 11px;
+                padding: 4px 6px;
+                margin-bottom: 3px;
+                border-radius: 6px;
+                line-height: 1.2;
+                font-weight: 600;
+            }
+
+            .calendar-day-header {
+                font-size: 12px;
+                padding: 12px 6px;
+                font-weight: 700;
+                letter-spacing: 0.3px;
+            }
+
+
+            
+            .chat-actions {
+                padding: 12px;
+                gap: 6px;
+            }
+            
+            .chat-btn {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+        }
+
+        /* Mobile scrollbar visibility fixes for extra small screens */
+        @media (max-width: 360px) {
+            .calendar-scroll-wrapper {
+                overflow-x: scroll !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: auto !important;
+                -ms-overflow-style: scrollbar !important;
+            }
+            
+            .calendar-scroll-wrapper::-webkit-scrollbar {
+                height: 10px !important;
+                display: block !important;
+                -webkit-appearance: none !important;
+            }
+
+            /* Mobile calendar grid - make it scrollable */
+            .calendar-grid {
+                min-width: 700px !important;
+                width: max-content !important;
+            }
+
+            /* Mobile Chat Responsive Styles for 360px */
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 20px);
+                max-width: 320px;
+                height: 450px;
+                right: 10px;
+                bottom: 60px;
+                left: auto;
+            }
+            
+            .chat-btn {
+                padding: 6px 10px;
+                font-size: 10px;
+                border-radius: 6px;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                min-height: 32px;
+                transition: all 0.2s ease;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 360px) {
+            .nav-container {
+                padding: 10px 12px;
+                min-height: 56px;
+            }
+            
+            .brand-name {
+                font-size: 16px;
+                font-weight: 700;
+            }
+            
+            .brand-subtitle {
+                font-size: 10px;
+            }
+            
+            .logo {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+            }
+            
+            .logo svg {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .mobile-nav-toggle, .theme-toggle {
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+            }
+            
+            .mobile-nav-toggle {
+                left: 12px;
+            }
+            
+            .theme-toggle {
+                right: 12px;
+            }
+            
+            .mobile-nav-icon, .theme-icon {
+                font-size: 16px;
+            }
+
+            .main-content {
+                padding: 12px 8px;
+            }
+
+
+
+            .calendar-header {
+                margin-bottom: 20px;
+            }
+
+            .calendar-title {
+                font-size: 24px;
+                margin-bottom: 6px;
+                font-weight: 800;
+            }
+
+            .calendar-subtitle {
+                font-size: 13px;
+                line-height: 1.3;
+            }
+
+            .calendar-controls {
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .calendar-nav {
+                padding: 4px;
+                border-radius: 10px;
+            }
+
+            .filter-section {
+                gap: 4px;
+            }
+
+            .calendar-nav-btn {
+                padding: 8px 12px;
+                font-size: 13px;
+                min-width: 40px;
+                min-height: 40px;
+                border-radius: 8px;
+            }
+
+            .current-month {
+                font-size: 14px;
+                padding: 8px 12px;
+                margin: 0 4px;
+            }
+
+            .filter-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+                min-height: 36px;
+                border-radius: 8px;
+            }
+
+            .calendar-container {
+                padding: 12px 8px;
+                border-radius: 12px;
+                width: 100%;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+
+            .calendar-scroll-wrapper {
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: #3b82f6 rgba(0, 0, 0, 0.1);
+                margin: 0 -8px;
+                padding: 0 8px 15px 8px;
+                position: relative;
+            }
+
+            .calendar-scroll-wrapper::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--calendar-border), transparent);
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar {
+                height: 10px !important;
+                display: block !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.2) !important;
+                border-radius: 5px !important;
+                margin: 0 8px !important;
+                border: 2px solid rgba(0, 0, 0, 0.1) !important;
+                box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1) !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+                border-radius: 5px !important;
+                border: 2px solid var(--calendar-bg) !important;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2) !important;
+                transition: all 0.3s ease !important;
+                min-width: 30px !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+                transform: scaleY(1.1) !important;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+                background: linear-gradient(90deg, #1d4ed8, #6d28d9) !important;
+                transform: scaleY(1.2) !important;
+            }
+
+            /* Force scrollbar to always be visible on mobile */
+            .calendar-scroll-wrapper {
+                scrollbar-width: auto !important;
+                -ms-overflow-style: scrollbar !important;
+            }
+
+            .calendar-grid {
+                gap: 1px;
+                border-radius: 10px;
+                width: 100%;
+                box-sizing: border-box;
+                min-width: 300px;
+            }
+
+            .calendar-day {
+                min-height: 50px;
+                padding: 6px 3px;
+                font-size: 11px;
+            }
+
+            .day-number {
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 3px;
+            }
+
+            .event {
+                font-size: 9px;
+                padding: 2px 3px;
+                margin-bottom: 1px;
+                border-radius: 3px;
+                line-height: 1.1;
+                font-weight: 600;
+                white-space: normal;
+                word-wrap: break-word;
+                overflow: visible;
+            }
+
+            .calendar-day-header {
+                font-size: 11px;
+                padding: 10px 4px;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+            }
+        }
+
+        /* Dark theme mobile styles */
+        @media (max-width: 768px) {
+            body.dark-theme .brand-name {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .brand-subtitle {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .current-month {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .calendar-subtitle {
+                color: #e2e8f0 !important;
+            }
+            
+            body.dark-theme .day-number {
+                color: #f1f5f9 !important;
+            }
+
+            body.dark-theme .calendar-container {
+                background: rgba(26, 26, 26, 0.9) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                padding: 20px 16px !important;
+                border-radius: 20px !important;
+            }
+
+            body.dark-theme .calendar-nav {
+                background: rgba(40, 40, 40, 0.8) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            }
+
+            body.dark-theme .calendar-nav-btn {
+                background: rgba(30, 30, 30, 0.8) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                color: #ffffff !important;
+            }
+
+            body.dark-theme .calendar-nav-btn:hover {
+                background: rgba(50, 50, 50, 0.8) !important;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            body.dark-theme .filter-btn {
+                background: rgba(30, 30, 30, 0.8) !important;
+                border: 2px solid rgba(255, 255, 255, 0.1) !important;
+                color: #ffffff !important;
+            }
+
+            body.dark-theme .filter-btn:hover {
+                background: rgba(50, 50, 50, 0.8) !important;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            body.dark-theme .filter-btn.active {
+                border-color: var(--event-primary) !important;
+                box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.2) !important;
+            }
+
+            body.dark-theme .calendar-day {
+                background: rgba(26, 26, 26, 0.8) !important;
+                border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            }
+
+            body.dark-theme .calendar-day:hover {
+                background: rgba(40, 40, 40, 0.8) !important;
+            }
+
+            body.dark-theme .calendar-day-header {
+                background: rgba(40, 40, 40, 0.8) !important;
+                color: #ffffff !important;
+            }
+
+            body.dark-theme .calendar-grid {
+                width: 100% !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1) !important;
+                border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, #60a5fa, #a78bfa) !important;
+                border: 2px solid rgba(26, 26, 26, 0.8) !important;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+                transform: scaleY(1.1) !important;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+                background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+                transform: scaleY(1.2) !important;
+            }
+
+            /* Mobile Sidebar New Badge */
+            .sidebar-nav .new-badge {
+                color: #3b82f6;
+                font-size: 10px;
+                font-weight: 700;
+                background: rgba(59, 130, 246, 0.1);
+                padding: 1px 4px;
+                border-radius: 6px;
+                border: 1px solid rgba(59, 130, 246, 0.3);
+                margin-left: 4px;
+                animation: new-pulse 3s ease-in-out infinite;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            body.dark-theme .sidebar-nav .new-badge {
+                color: #3b82f6 !important;
+                background: rgba(59, 130, 246, 0.15) !important;
+                border: 1px solid rgba(59, 130, 246, 0.3) !important;
+                box-shadow: 0 0 6px rgba(59, 130, 246, 0.2) !important;
+            }
+
+
+            
+            .chat-body {
+                padding: 15px;
+                height: 250px;
+            }
+            
+            .chat-message {
+                padding: 10px 12px;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+            
+            .chat-actions {
+                padding: 15px;
+                gap: 8px;
+            }
+            
+            .chat-btn {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body.dark-theme .brand-name {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .brand-subtitle {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .current-month {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .calendar-subtitle {
+                color: #e2e8f0 !important;
+            }
+            
+            body.dark-theme .day-number {
+                color: #f1f5f9 !important;
+            }
+
+            body.dark-theme .calendar-container {
+                margin: 0 !important;
+                padding: 16px 12px !important;
+                border-radius: 16px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            body.dark-theme .calendar-grid {
+                width: 100% !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1) !important;
+                border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, #60a5fa, #a78bfa) !important;
+                border: 2px solid rgba(26, 26, 26, 0.8) !important;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+                transform: scaleY(1.1) !important;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+                background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+                transform: scaleY(1.2) !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            body.dark-theme .brand-name {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .brand-subtitle {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .current-month {
+                color: #ffffff !important;
+            }
+            
+            body.dark-theme .calendar-subtitle {
+                color: #e2e8f0 !important;
+            }
+            
+            body.dark-theme .day-number {
+                color: #f1f5f9 !important;
+            }
+
+            body.dark-theme .calendar-container {
+                margin: 0 !important;
+                padding: 12px 8px !important;
+                border-radius: 12px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            body.dark-theme .calendar-grid {
+                width: 100% !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1) !important;
+                border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, #60a5fa, #a78bfa) !important;
+                border: 2px solid rgba(26, 26, 26, 0.8) !important;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+                transform: scaleY(1.1) !important;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4) !important;
+            }
+
+            body.dark-theme .calendar-scroll-wrapper::-webkit-scrollbar-thumb:active {
+                background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+                transform: scaleY(1.2) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <!-- Mobile Navigation Toggle (Left) -->
+            <button class="mobile-nav-toggle" onclick="toggleMobileNav()">
+                <span class="mobile-nav-icon">☰</span>
+            </button>
+            
+            <div class="logo-section">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <div class="logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 1024 1024">
+                            <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none">
+                                <path d="M3019 8767 c-24 -13 -57 -43 -74 -66 l-30 -43 -5 -521 -5 -522 -34 -63 c-42 -77 -104 -134 -180 -164 -56 -23 -59 -23 -568 -24 -585 -1 -561 2 -618 -89 l-30 -48 -3 -561 c-2 -386 0 -573 8 -599 14 -49 65 -106 115 -128 37 -17 79 -19 584 -19 402 0 554 3 585 12 53 16 118 81 134 134 9 30 12 172 12 527 0 466 1 489 21 541 27 73 96 148 167 183 l57 28 520 5 c513 5 520 5 555 27 48 29 76 61 95 105 13 32 15 114 15 597 0 370 -4 569 -11 588 -14 38 -67 92 -108 109 -28 12 -132 14 -596 14 l-562 0 -44 -23z"/>
+                                <path d="M6020 8779 c-46 -18 -92 -61 -111 -103 -17 -38 -19 -76 -19 -599 0 -481 2 -563 15 -595 19 -44 47 -76 95 -105 35 -22 42 -22 560 -27 l525 -5 61 -32 c72 -38 127 -95 163 -172 l26 -56 5 -522 5 -521 31 -39 c17 -21 46 -47 65 -58 33 -19 55 -20 584 -23 411 -2 561 0 594 9 58 16 125 81 140 134 15 54 15 1105 0 1158 -12 44 -59 101 -103 124 -28 15 -80 17 -481 15 -477 -3 -588 4 -656 38 -63 33 -134 104 -160 163 -24 52 -24 52 -29 574 l-5 521 -30 43 c-16 23 -50 53 -74 66 l-44 23 -566 -1 c-347 0 -576 -4 -591 -10z"/>
+                                <path d="M3885 6451 c-46 -21 -101 -79 -112 -119 -5 -15 -8 -261 -8 -547 l0 -520 23 -42 c25 -47 81 -90 127 -98 17 -2 235 -7 485 -9 391 -4 462 -7 502 -21 68 -24 145 -97 179 -170 l29 -60 0 -460 c0 -306 4 -473 11 -500 15 -52 82 -119 134 -134 53 -15 984 -15 1053 -1 58 13 115 57 142 111 19 37 20 60 20 559 0 568 1 562 -58 623 -56 59 -42 58 -560 60 l-477 2 -56 26 c-73 35 -128 85 -165 151 l-29 53 -5 485 c-6 538 -3 515 -74 578 -20 17 -52 36 -73 41 -24 7 -221 11 -543 11 -467 0 -508 -2 -545 -19z"/>
+                                <path d="M1595 4355 c-51 -18 -101 -72 -115 -124 -7 -28 -10 -220 -8 -604 l3 -563 27 -41 c15 -22 44 -51 65 -64 l38 -24 525 -5 525 -5 47 -23 c75 -38 134 -96 170 -170 l33 -67 5 -515 c3 -354 9 -523 16 -540 18 -40 60 -79 106 -100 41 -19 71 -20 589 -20 387 0 556 3 580 12 53 18 87 45 116 96 l27 46 -2 579 -2 580 -22 40 c-13 23 -43 55 -66 72 l-44 30 -526 5 -527 5 -56 28 c-74 36 -140 108 -168 180 -20 56 -21 71 -21 536 0 531 -2 550 -62 608 -67 65 -51 63 -660 63 -450 -1 -560 -4 -593 -15z"/>
+                                <path d="M7466 4355 c-43 -15 -92 -58 -110 -95 -7 -17 -13 -182 -16 -535 -5 -463 -7 -514 -24 -558 -25 -66 -113 -159 -178 -188 l-53 -24 -532 -5 -531 -5 -43 -30 c-23 -16 -53 -50 -66 -74 l-23 -44 0 -571 c0 -534 2 -574 19 -611 10 -22 31 -52 47 -67 62 -57 67 -58 653 -58 343 0 550 4 574 11 44 12 101 59 125 103 15 28 18 87 22 551 l5 520 27 55 c33 68 97 134 163 169 l50 26 525 5 c477 5 528 7 557 23 44 23 72 54 94 102 17 37 19 75 19 595 l0 555 -24 52 c-17 36 -38 60 -67 80 l-43 28 -565 2 c-462 2 -573 0 -605 -12z"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="brand-section">
+                        <span class="brand-name">Sentient Hub</span>
+                        <span class="brand-subtitle">Unofficial Community Project</span>
+                    </div>
+                </a>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">📰 News</a></li>
+                    <li class="nav-item"><a href="community.html">👥 Community</a></li>
+                    <li class="nav-item"><a href="activities_calendar.html" class="active">📅 Activities Calendar <span class="new-badge">(New)</span></a></li>
+                </ul>
+            </nav>
+            
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar Navigation -->
+    <div class="sidebar-overlay" onclick="closeMobileNav()"></div>
+    <nav class="sidebar-nav" id="sidebarNav">
+        <div class="sidebar-nav-header">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 1024 1024">
+                        <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none">
+                            <path d="M3019 8767 c-24 -13 -57 -43 -74 -66 l-30 -43 -5 -521 -5 -522 -34 -63 c-42 -77 -104 -134 -180 -164 -56 -23 -59 -23 -568 -24 -585 -1 -561 2 -618 -89 l-30 -48 -3 -561 c-2 -386 0 -573 8 -599 14 -49 65 -106 115 -128 37 -17 79 -19 584 -19 402 0 554 3 585 12 53 16 118 81 134 134 9 30 12 172 12 527 0 466 1 489 21 541 27 73 96 148 167 183 l57 28 520 5 c513 5 520 5 555 27 48 29 76 61 95 105 13 32 15 114 15 597 0 370 -4 569 -11 588 -14 38 -67 92 -108 109 -28 12 -132 14 -596 14 l-562 0 -44 -23z"/>
+                            <path d="M6020 8779 c-46 -18 -92 -61 -111 -103 -17 -38 -19 -76 -19 -599 0 -481 2 -563 15 -595 19 -44 47 -76 95 -105 35 -22 42 -22 560 -27 l525 -5 61 -32 c72 -38 127 -95 163 -172 l26 -56 5 -522 5 -521 31 -39 c17 -21 46 -47 65 -58 33 -19 55 -20 584 -23 411 -2 561 0 594 9 58 16 125 81 140 134 15 54 15 1105 0 1158 -12 44 -59 101 -103 124 -28 15 -80 17 -481 15 -477 -3 -588 4 -656 38 -63 33 -134 104 -160 163 -24 52 -24 52 -29 574 l-5 521 -30 43 c-16 23 -50 53 -74 66 l-44 23 -566 -1 c-347 0 -576 -4 -591 -10z"/>
+                            <path d="M3885 6451 c-46 -21 -101 -79 -112 -119 -5 -15 -8 -261 -8 -547 l0 -520 23 -42 c25 -47 81 -90 127 -98 17 -2 235 -7 485 -9 391 -4 462 -7 502 -21 68 -24 145 -97 179 -170 l29 -60 0 -460 c0 -306 4 -473 11 -500 15 -52 82 -119 134 -134 53 -15 984 -15 1053 -1 58 13 115 57 142 111 19 37 20 60 20 559 0 568 1 562 -58 623 -56 59 -42 58 -560 60 l-477 2 -56 26 c-73 35 -128 85 -165 151 l-29 53 -5 485 c-6 538 -3 515 -74 578 -20 17 -52 36 -73 41 -24 7 -221 11 -543 11 -467 0 -508 -2 -545 -19z"/>
+                            <path d="M1595 4355 c-51 -18 -101 -72 -115 -124 -7 -28 -10 -220 -8 -604 l3 -563 27 -41 c15 -22 44 -51 65 -64 l38 -24 525 -5 525 -5 47 -23 c75 -38 134 -96 170 -170 l33 -67 5 -515 c3 -354 9 -523 16 -540 18 -40 60 -79 106 -100 41 -19 71 -20 589 -20 387 0 556 3 580 12 53 18 87 45 116 96 l27 46 -2 579 -2 580 -22 40 c-13 23 -43 55 -66 72 l-44 30 -526 5 -527 5 -56 28 c-74 36 -140 108 -168 180 -20 56 -21 71 -21 536 0 531 -2 550 -62 608 -67 65 -51 63 -660 63 -450 -1 -560 -4 -593 -15z"/>
+                            <path d="M7466 4355 c-43 -15 -92 -58 -110 -95 -7 -17 -13 -182 -16 -535 -5 -463 -7 -514 -24 -558 -25 -66 -113 -159 -178 -188 l-53 -24 -532 -5 -531 -5 -43 -30 c-23 -16 -53 -50 -66 -74 l-23 -44 0 -571 c0 -534 2 -574 19 -611 10 -22 31 -52 47 -67 62 -57 67 -58 653 -58 343 0 550 4 574 11 44 12 101 59 125 103 15 28 18 87 22 551 l5 520 27 55 c33 68 97 134 163 169 l50 26 525 5 c477 5 528 7 557 23 44 23 72 54 94 102 17 37 19 75 19 595 l0 555 -24 52 c-17 36 -38 60 -67 80 l-43 28 -565 2 c-462 2 -573 0 -605 -12z"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="brand-section">
+                    <span class="brand-name">Sentient Hub</span>
+                    <span class="brand-subtitle">Navigation</span>
+                </div>
+            </div>
+            <button class="sidebar-nav-close" onclick="closeMobileNav()">
+                <span>✕</span>
+            </button>
+        </div>
+        <ul class="sidebar-nav-menu">
+            <li class="sidebar-nav-item">
+                <a href="index.html">News</a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="community.html">Community</a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="activities_calendar.html" class="active">Activities Calendar <span class="new-badge">(New)</span></a>
+            </li>
+        </ul>
+        
+        <!-- Theme Toggle in Sidebar -->
+        <div class="sidebar-theme-toggle">
+            <button class="sidebar-theme-btn" onclick="toggleTheme()">
+                <span class="sidebar-theme-icon">🌙</span>
+                <span class="sidebar-theme-text">Dark Theme</span>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Calendar Header -->
+        <section class="calendar-header">
+            <h1 class="calendar-title">Activities Calendar</h1>
+            <p class="calendar-subtitle">Stay updated with all the latest events, contests, and community activities in the Sentient ecosystem</p>
+        </section>
+
+        <!-- Calendar Container -->
+        <div class="calendar-container">
+            <!-- Calendar Controls -->
+            <div class="calendar-controls">
+                <div class="calendar-nav">
+                    <button class="calendar-nav-btn" onclick="previousMonth()">←</button>
+                    <div class="current-month" id="currentMonth">September 2025</div>
+                    <button class="calendar-nav-btn" onclick="nextMonth()">→</button>
+                </div>
+                
+                <div class="filter-section">
+                    <button class="filter-btn active" onclick="filterEvents('all')">
+                        <span class="event-dot" style="background: #ffffff;"></span>All Events
+                    </button>
+                    <button class="filter-btn" onclick="filterEvents('community')">
+                        <span class="event-dot" style="background: var(--event-success);"></span>Community
+                    </button>
+                    <button class="filter-btn" onclick="filterEvents('games')">
+                        <span class="event-dot" style="background: var(--event-warning);"></span>Games
+                    </button>
+                    <button class="filter-btn" onclick="filterEvents('conference')">
+                        <span class="event-dot" style="background: var(--event-primary);"></span>Conferences
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-scroll-wrapper">
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar headers -->
+                    <div class="calendar-day-header">Mon</div>
+                    <div class="calendar-day-header">Tue</div>
+                    <div class="calendar-day-header">Wed</div>
+                    <div class="calendar-day-header">Thu</div>
+                    <div class="calendar-day-header">Fri</div>
+                    <div class="calendar-day-header">Sat</div>
+                    <div class="calendar-day-header">Sun</div>
+                    
+                    <!-- Calendar days will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="made-by-credit">Made by ransen9354</div>
+    </footer>
+
+    <!-- Event Modal -->
+    <div class="event-modal" id="eventModal">
+        <div class="event-modal-content">
+            <button class="event-modal-close" onclick="closeEventModal()">✕</button>
+            <h2 class="event-title" id="modalEventTitle">Event Title</h2>
+            <div class="event-details" id="modalEventDetails">
+                <!-- Event details will be populated by JavaScript -->
+            </div>
+            <div class="event-description" id="modalEventDescription">
+                <!-- Event description will be populated by JavaScript -->
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-toggle" onclick="toggleChat()">🤍</button>
+        <div class="chat-popup" id="chatPopup">
+            <div class="chat-header">
+                <div class="chat-avatar">
+                    <div style="font-size: 32px; line-height: 1; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">👨‍💻</div>
+                </div>
+                <div class="chat-info">
+                    <h3>Sentient Assistant</h3>
+                    <div class="chat-status">Online</div>
+                </div>
+            </div>
+            <div class="chat-body">
+                <div class="chat-message">
+                    👋 Hi! I'm here to help you navigate the Sentient ecosystem. How can I assist you today?
+                </div>
+                <div class="chat-message">
+                    I can help you with:
+                    <br>• Latest news and updates
+                    <br>• Community resources
+                    <br>• Technical questions
+                    <br>• Navigation assistance
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button class="chat-btn" onclick="handleChatOption('news')">📰 Latest News</button>
+                <button class="chat-btn" onclick="handleChatOption('help')">❓ Help</button>
+                <button class="chat-btn" onclick="handleChatOption('community')">👥 Community</button>
+                <button class="chat-btn" onclick="handleChatOption('technical')">🔧 Technical</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Calendar functionality
+        let currentDate = new Date();
+        let currentMonth = 9; // October (0-11)
+        let currentYear = 2025;
+        let activeFilter = 'all';
+
+        // Sample events data
+        const events = [
+            {
+                id: 1,
+                title: "Daily Royale",
+                date: "2025-10-06",
+                time: "15:00 - 15:45",
+                location: "#games channel",
+                category: "Gaming Event",
+                type: "community",
+                description: "Join us to play Rumble Royale game! As a bonus, some Sentient Chat codes might be handed out to the winners!",
+                host: "Sentient",
+                interested: 915,
+                creator: "Shad"
+            },
+            {
+                id: 2,
+                title: "Quiz",
+                date: "2025-10-06",
+                time: "17:00 - 18:00",
+                location: "Discord Stage Channel 'Русский Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "Interesting quizzes in the Russian chat on various topics!",
+                host: "Sentient",
+                interested: 190,
+                creator: "shuurai"
+            },
+            {
+                id: 3,
+                title: "Geoguessr",
+                date: "2025-10-06",
+                time: "18:00 - 19:00",
+                location: "Games channel",
+                category: "Game Event",
+                type: "community",
+                description: "Test your knowledge of geography and compete with other participants to win a prize.",
+                host: "Sentient",
+                interested: 43,
+                creator: "FL1ST"
+            },
+            {
+                id: 4,
+                title: "Evening Poker RU Sentient Community",
+                date: "2025-10-06",
+                time: "19:00 - 21:00",
+                location: "Discord Stage Channel 'Русский Stage'",
+                category: "Gaming Event",
+                type: "community",
+                description: "I suggest everyone spend Monday evening at a poker tournament. Come to play cards, try your luck, and just have a good time in pleasant company. And to make the game more interesting, the top 3 players will receive access codes to Sentient Chat.",
+                host: "Sentient",
+                interested: 180,
+                creator: "!xelaKL"
+            },
+            {
+                id: 5,
+                title: "🎨 Drawing PFPs for Community! 🖌️",
+                date: "2025-10-07",
+                time: "15:30 - 17:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Creative Event",
+                type: "community",
+                description: "We are starting a creative event dedicated to creating unique PFPs for our community! Everyone will have the opportunity to watch the drawing process and get a custom PFP in Sentient style! ✨ At the event, custom PFPs await you, as well as a warm atmosphere and communication ✨",
+                host: "Sentient",
+                interested: 79,
+                creator: "MerriDoll"
+            },
+            {
+                id: 6,
+                title: "Sentient Puzzles 🧩",
+                date: "2025-10-07",
+                time: "17:00 - 19:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "I invite everyone to the Russian stage to assemble puzzles 🧩 Let's immerse ourselves in an atmospheric puzzle, chat, and just relax! It will be fun, cozy, and sometimes challenging 😉 Winners will receive a code to Sentient chat.",
+                host: "Sentient",
+                interested: 100,
+                creator: "Yaori"
+            },
+            {
+                id: 7,
+                title: "Immersion in Sentient RU",
+                date: "2025-10-07",
+                time: "20:00 - 21:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Educational Event",
+                type: "community",
+                description: "We immerse ourselves in the depths of Sentient, studying new technologies.",
+                host: "Sentient",
+                interested: 86,
+                creator: "Hoverik"
+            },
+            {
+                id: 8,
+                title: "Spy Sentient",
+                date: "2025-10-07",
+                time: "21:00 - 22:00",
+                location: "Discord Channel 'Ukrainian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "One person doesn't know the location - the spy. Others ask questions to expose them. The spy guesses the location. Host: Golldyck. Prize: Code to the private Sentient chat.",
+                host: "Golldyck",
+                interested: 6,
+                creator: "Goldyck"
+            },
+            {
+                id: 9,
+                title: "PUBG UA",
+                date: "2025-10-07",
+                time: "22:00 - 23:00",
+                location: "Discord Stage Channel 'Ukrainian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "Powerful PUBG for those who are not afraid of the zone, see every bush, know where to pick up the drop and shoot accurately.",
+                host: "konopqgg",
+                interested: 5,
+                creator: "Goldyck"
+            },
+            {
+                id: 10,
+                title: "Hardcore Smash Karts",
+                date: "2025-10-08",
+                time: "16:30 - 17:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Gaming Event",
+                type: "community",
+                description: "Without this event, our community wouldn't be so friendly. I invite you to clash in this amazing and exciting game - Smash Karts!",
+                host: "Sentient",
+                interested: 106,
+                creator: "newera3"
+            },
+            {
+                id: 11,
+                title: "Sentient VS Grok live comparing",
+                date: "2025-10-08",
+                time: "18:00 - 19:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Educational Event",
+                type: "community",
+                description: "This Wednesday, we will try to compare in real-time how two different models respond! We will take questions from the audience and compare, I think it will be interesting, and we will definitely understand the advantages and disadvantages of each of them!",
+                host: "Sentient",
+                interested: 125,
+                creator: "!Napalm"
+            },
+            {
+                id: 12,
+                title: "How to make 3D AR using AI by Fro0z1",
+                date: "2025-10-08",
+                time: "20:00 - 21:00",
+                location: "Discord Stage Channel 'Ukrainian Stage'",
+                category: "Educational Event",
+                type: "community",
+                description: "I will show and tell you how to bring your idea to life using free tools and transfer it to the real world. Host: fro0z1",
+                host: "fro0z1",
+                interested: 1,
+                creator: "Yasenka"
+            },
+            {
+                id: 13,
+                title: "Code Names",
+                date: "2025-10-08",
+                time: "21:00 - 22:00",
+                location: "Discord Channel 'Ukrainian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "Team game for associations and logic. The captain gives hints, the team tries to guess the correct words. Host: yasenka2449. Bonus: Code to the private Sentient chat.",
+                host: "yasenka2449",
+                interested: 0,
+                creator: "Yasenka"
+            },
+            {
+                id: 14,
+                title: "Dobby calls for tank battle!",
+                date: "2025-10-09",
+                time: "20:00 - 20:30",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Gaming Event",
+                type: "community",
+                description: "Join the epic Rocket Bot Royale event from Sentient - an arcade battle where the cute mascot Dobby gets into a tank and goes out onto the battlefield! Maneuver around islands, dodge rockets, blow up opponents, and try to survive to the end. It's fun, dynamic, and absolutely painless (well, almost). The winner of each of the three games receives a code.",
+                host: "Sentient",
+                interested: 121,
+                creator: "Florence"
+            },
+            {
+                id: 15,
+                title: "Ukraine Smash Carts",
+                date: "2025-10-09",
+                time: "20:00 - 21:00",
+                location: "Discord Stage Channel 'Ukrainian Stage'",
+                category: "Gaming Event",
+                type: "community",
+                description: "We invite you to a party in Smash Carts! We will race on karts, blow up opponents and have fun together. Join the game and show who is the real champion of the arena! Host: vadim_kesha",
+                host: "vadim_kesha",
+                interested: 1,
+                creator: "Crypto_Kesha"
+            },
+            {
+                id: 16,
+                title: "Sentient Literature evening",
+                date: "2025-10-09",
+                time: "21:00 - 22:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Educational Event",
+                type: "community",
+                description: "Join us for an evening of literature and intellectual discussion in the Sentient community.",
+                host: "Sentient",
+                interested: 95,
+                creator: "Obito(NEVER DM FIRST)"
+            },
+            {
+                id: 17,
+                title: "AI quiz",
+                date: "2025-10-09",
+                time: "21:00 - 22:00",
+                location: "Discord Stage Channel 'Ukrainian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "AI or Not? Have you ever wondered if you can truly distinguish whether an image was created by a human or generated by artificial intelligence? Then this is your chance to prove it! Host: juliar99 (host-supporter vadim_kesha)",
+                host: "juliar99",
+                interested: 2,
+                creator: "Crypto_Kesha"
+            },
+            {
+                id: 18,
+                title: "SentiFam Poker Night - The Fire Returns!",
+                date: "2025-10-10",
+                time: "19:00 - 20:00",
+                location: "Discord Stage Channel 'Ukrainian Stage'",
+                category: "Gaming Event",
+                type: "community",
+                description: "I invite everyone to an epic battle of cards and luck! Rules are sharp as a blade: Game nickname = Discord nickname. Not in Sentient Discord? Fix it quickly! Late? 10 minutes - and that's it. Call your gang. The more - the crazier! These are not just cards. This is code. Glory. Stories whispered every Friday. Are you bluffing - or are you already in the game?",
+                host: "Sentient",
+                interested: 151,
+                creator: "zloyarab"
+            },
+            {
+                id: 19,
+                title: "Sentient KARAOKE!",
+                date: "2025-10-10",
+                time: "20:00 - 22:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Community Event",
+                type: "community",
+                description: "Ready to go on stage and show who is the king of the microphone here? Our karaoke is your chance! It doesn't matter if you sing like a rock star or just love to sing your favorite track soulfully — the main thing is your good mood!",
+                host: "Sentient",
+                interested: 103,
+                creator: "! KUZY"
+            },
+            {
+                id: 20,
+                title: "Sentient Crossword",
+                date: "2025-10-10",
+                time: "20:00 - 21:00",
+                location: "Discord Stage Channel 'Ukrainian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "Do you understand the project terms well enough? Try to solve the hardest crossword of this server together. Just a friendly evening vibe and a code to the Sentient chat. GL HF! Host: katuntheone (host-supporter zloyarab)",
+                host: "katuntheone",
+                interested: 1,
+                creator: "zloyarab"
+            },
+            {
+                id: 21,
+                title: "Playing kirka.io",
+                date: "2025-10-11",
+                time: "20:00 - 21:00",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Gaming Event",
+                type: "community",
+                description: "We are waiting for everyone for a fun time! There will be communication and 3 game rounds, in each of which you can get a CODE to access the closed AI test. Come in, win, get the code and become part of our family 😉",
+                host: "Sentient",
+                interested: 126,
+                creator: "Quality"
+            },
+            {
+                id: 22,
+                title: "Poker with Dobby",
+                date: "2025-10-11",
+                time: "21:00 - 22:30",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Gaming Event",
+                type: "community",
+                description: "Poker on Saturdays with Vikiche. If you don't know the rules or don't know how to play, it's not a problem. I'll tell you everything on stage during the tournament. And you might even learn something new for yourself. Bonus - for the first 3 places, codes: 1st place - code for Sentient chat, 2nd place - code for Sentient chat, 3rd place - code for Sentient chat. Registration link: Will be 2-5 hours before the start in the #announcement channel. Come, it will be fun!",
+                host: "Sentient",
+                interested: 166,
+                creator: "Viki"
+            },
+            {
+                id: 23,
+                title: "Skribbl",
+                date: "2025-10-11",
+                time: "22:00 - 22:30",
+                location: "Discord Stage Channel 'Russian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "Guess the drawing. Join us for a fun drawing and guessing game!",
+                host: "Sentient",
+                interested: 54,
+                creator: "Kratos"
+            },
+            {
+                id: 24,
+                title: "Night Conspiracies: Mafia Hunt",
+                date: "2025-10-12",
+                time: "21:00 - 22:00",
+                location: "Discord Stage Channel 'Ukrainian Stage'",
+                category: "Game Event",
+                type: "community",
+                description: "In Sentient, mafia hides among the residents. Every night is danger, every day is a vote for life. Trust no one. Host: viktor6913",
+                host: "viktor6913",
+                interested: 2,
+                creator: "Crypto_Kesha"
+            },
+            {
+                id: 25,
+                title: "Sentient Community Call featuring Abhishek Saxena!",
+                date: "2025-10-27",
+                time: "17:30 - 19:00",
+                location: "The Stage",
+                category: "Conference Event",
+                type: "conference",
+                description: "We're hosting our new Sentient Community Call AMA featuring our own @Abhishek Saxena! This community call is the 2nd of series of AMA where we are featuring guests from our core team members, so fire your questions!",
+                host: "Sentient",
+                interested: 2819,
+                creator: "Shad"
+            }
+        ];
+        // Clear all events
+        events.length = 0;
+        
+        // Add Geoguessr event for Oct 20 that appears in both Games and Community filters
+        events.push({
+            id: 1000,
+            title: "Geoguessr",
+            date: "2025-10-20",
+            time: "18:00 - 19:00",
+            location: "Games channel",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Test your knowledge of geography and compete with other participants to win a prize.",
+            host: "Sentient",
+            interested: 85,
+            creator: "FL1ST"
+        });
+
+        // Add Evening Poker RU Sentient Community event for Oct 20 that appears in both Games and Community filters
+        events.push({
+            id: 1001,
+            title: "Evening Poker RU Sentient Community",
+            date: "2025-10-20",
+            time: "19:00 - 21:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Gaming Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "I invite everyone to spend Monday evening at a poker tournament. Come to play cards, try your luck, and just have a good time in pleasant company. And to make the game more interesting, 🏆 top 1 will receive a custom PFP from the legend MerriDoll!",
+            host: "Sentient",
+            interested: 194,
+            creator: "!xelaKL"
+        });
+
+        // Add Helpers Hub event for Oct 20 that appears in both Conferences and Community filters
+        events.push({
+            id: 1002,
+            title: "Helpers Hub",
+            date: "2025-10-20",
+            time: "20:00 - 21:00",
+            location: "Discord Stage Channel 'Ukrainian Stage'",
+            category: "Conference Event", // ensures it shows in Conferences filter
+            type: "community", // ensures it shows in Community filter
+            description: "Weekly event-session for answers to your questions. Discussion of project news, events, portfolio review.",
+            host: "Sentient",
+            interested: 5,
+            creator: "Yasenka"
+        });
+
+        // Add What is OML and LiveCodeBench PRO by FroZi event for Oct 20 that appears in Community filter
+        events.push({
+            id: 1003,
+            title: "What is OML and LiveCodeBench PRO by FroZi",
+            date: "2025-10-20",
+            time: "21:00 - 22:00",
+            location: "Discord Stage Channel 'Ukrainian Stage'",
+            category: "Educational Event", // ensures it shows in appropriate filter
+            type: "community", // ensures it shows in Community filter
+            description: "Let's talk and discuss the latest Sentient news. Let's discuss and consider the most important topics. Host: fro0z1",
+            host: "Sentient",
+            interested: 2,
+            creator: "Yasenka"
+        });
+
+        // Add Skribbl event for Oct 20 that appears in both Games and Community filters
+        events.push({
+            id: 1004,
+            title: "Skribbl",
+            date: "2025-10-20",
+            time: "22:00 - 23:00",
+            location: "Games channel",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Draw, guess words and score the highest points to be the winner!",
+            host: "Sentient",
+            interested: 25,
+            creator: "Kratos"
+        });
+
+        // Add Daily Royale event for Oct 21 that appears in Games filter only
+        events.push({
+            id: 1005,
+            title: "Daily Royale",
+            date: "2025-10-21",
+            time: "15:00 - 15:45",
+            location: "#games channel",
+            category: "Gaming Event", // ensures it shows in Games filter
+            type: "gaming", // removed from Community filter
+            description: "Join us to play Rumble Royale game! As a bonus, some Sentient Chat codes might be handed out to the winners!",
+            host: "Sentient",
+            interested: 1018,
+            creator: "Shad"
+        });
+
+        // Add Drawing PFPs for Community event for Oct 21 that appears in Community filter
+        events.push({
+            id: 1021,
+            title: "Drawing PFPs for Community! 🎨",
+            date: "2025-10-21",
+            time: "15:30 - 17:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Creative Event", // ensures it shows in appropriate filter
+            type: "community", // ensures it shows in Community filter
+            description: "We are starting a creative event dedicated to creating unique PFPs for our community! Everyone will have the opportunity to watch the drawing process and get a custom PFP in Sentient style! ✨ Custom PFPs await you at the event, as well as a warm atmosphere and communication! ✨",
+            host: "Sentient",
+            interested: 90,
+            creator: "MerriDoll"
+        });
+
+        // Add Immersion in Sentient RU event for Oct 21 that appears in Community filter
+        events.push({
+            id: 1022,
+            title: "Immersion in Sentient RU",
+            date: "2025-10-21",
+            time: "20:00 - 21:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Educational Event", // ensures it shows in appropriate filter
+            type: "community", // ensures it shows in Community filter
+            description: "We dive into the depths of Sentient, studying new technologies.",
+            host: "Sentient",
+            interested: 93,
+            creator: "Hoverik"
+        });
+
+        // Add Hardcore Smash Karts event for Oct 22 that appears in both Games and Community filters
+        events.push({
+            id: 1006,
+            title: "Hardcore Smash Karts",
+            date: "2025-10-22",
+            time: "16:30 - 17:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Without this event, our community wouldn't be so friendly. I invite you to clash in this amazing and exciting game - Smash Karts!",
+            host: "Sentient",
+            interested: 119,
+            creator: "newera3"
+        });
+
+        // Add Sentient VS Grok live comparing event for Oct 22 that appears in Community filter
+        events.push({
+            id: 1007,
+            title: "Sentient VS Grok live comparing",
+            date: "2025-10-22",
+            time: "18:00 - 19:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Educational Event", // ensures it shows in appropriate filter
+            type: "community", // ensures it shows in Community filter
+            description: "This Wednesday, we will try to compare how two different models respond in real-time! We will take questions from the audience and compare, I think it will be interesting, and we will definitely understand the advantages and disadvantages of each of them!",
+            host: "Sentient",
+            interested: 140,
+            creator: "!Napalm"
+        });
+
+        // Add Poker event for Oct 22 that appears in both Games and Community filters
+        events.push({
+            id: 1008,
+            title: "Poker",
+            date: "2025-10-22",
+            time: "18:00 - 19:00",
+            location: "Games channel",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Poker with community with special prizes.",
+            host: "Sentient",
+            interested: 41,
+            creator: "FL1ST"
+        });
+
+        // Add Figma Workshop by Pixelcat event for Oct 22 that appears in Community filter
+        events.push({
+            id: 1009,
+            title: "Figma Workshop by Pixelcat",
+            date: "2025-10-22",
+            time: "20:00 - 21:00",
+            location: "Discord Stage Channel 'Ukrainian Stage'",
+            category: "Educational Event", // ensures it shows in appropriate filter
+            type: "community", // ensures it shows in Community filter
+            description: "Workshop on a content tool Figma. Host: pixellca",
+            host: "Sentient",
+            interested: 2,
+            creator: "Yasenka"
+        });
+
+        // Add Liar Sentient by Julia event for Oct 22 that appears in both Games and Community filters
+        events.push({
+            id: 1010,
+            title: "Liar Sentient by Julia",
+            date: "2025-10-22",
+            time: "21:00 - 22:00",
+            location: "Discord Stage Channel 'Ukrainian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Players submit three statements: two true and one lie, others guess which is the lie. The winner is the one who manages to confuse everyone the most. Host: juliar99",
+            host: "Sentient",
+            interested: 3,
+            creator: "Yasenka"
+        });
+
+        // Add Quiz event for Oct 23 that appears in both Games and Community filters
+        events.push({
+            id: 1011,
+            title: "Quiz",
+            date: "2025-10-23",
+            time: "18:00 - 19:00",
+            location: "Games channel",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Test your knowledge of the project and more, and compete with other participants for cool prizes.",
+            host: "Sentient",
+            interested: 48,
+            creator: "FL1ST"
+        });
+
+        // Add Dobby calls for tank battle event for Oct 23 that appears in both Games and Community filters
+        events.push({
+            id: 1012,
+            title: "Dobby calls for tank battle!",
+            date: "2025-10-23",
+            time: "20:00 - 20:30",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Gaming Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Join the epic Rocket Bot Royale event from Sentient - an arcade battle where the cute mascot Dobby gets into a tank and enters the battlefield! Maneuver through islands, dodge rockets, blow up opponents, and try to survive until the end. It's fun, dynamic, and absolutely painless (well, almost). The winner of each of the three games receives a code.",
+            host: "Sentient",
+            interested: 134,
+            creator: "Florence"
+        });
+
+        // Add Code Names event for Oct 23 that appears in both Games and Community filters
+        events.push({
+            id: 1013,
+            title: "Code Names",
+            date: "2025-10-23",
+            time: "20:00 - 21:00",
+            location: "Discord Stage Channel 'Ukrainian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Codenames is a team association game where players guess words based on clues from their captain. The goal is to find all 'their' words and avoid the assassin word before the opponent does. Host: vadim_kesha",
+            host: "Sentient",
+            interested: 0,
+            creator: "Crypto_Kesha"
+        });
+
+        // Add PUBG UA event for Oct 23 that appears in Community filter
+        events.push({
+            id: 1014,
+            title: "PUBG UA",
+            date: "2025-10-23",
+            time: "21:00 - 22:00",
+            location: "Discord Stage Channel 'Ukrainian Stage'",
+            category: "Gaming Event", // ensures it shows in appropriate filter
+            type: "community", // ensures it shows in Community filter
+            description: "Powerful PUBG for those who are not afraid of the zone, sees every bush, knows where to pick up the drop and shoots accurately. Host: konopqgg",
+            host: "Sentient",
+            interested: 0,
+            creator: "Crypto_Kesha"
+        });
+
+        // Add Sentient Puzzles event for Oct 24 that appears in both Games and Community filters
+        events.push({
+            id: 1015,
+            title: "Sentient Puzzles 🧩",
+            date: "2025-10-24",
+            time: "17:00 - 17:30",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "I invite everyone to the Russian stage to assemble puzzles 🧩 Let's dive into an atmospheric puzzle, chat, and just relax! It will be fun, cozy, and sometimes challenging 😜 Winners will receive a code in the Sentient chat.",
+            host: "Sentient",
+            interested: 0,
+            creator: "Yaori"
+        });
+
+        // Add Sentient Chat Crash Test event for Oct 24 that appears in Community filter
+        events.push({
+            id: 1016,
+            title: "Sentient Chat Crash Test",
+            date: "2025-10-24",
+            time: "18:00 - 19:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Community Event", // ensures it shows in appropriate filter
+            type: "community", // ensures it shows in Community filter
+            description: "Let's break it completely! A new format in which we will test and discuss controversial and underexplored areas of the first true AGI. Specific topics will change weekly, with your direct participation. In addition - a weekly interactive with a PFP prize from the legend MerriDoll. Follow the announcements and may Dobby be with you.",
+            host: "Sentient",
+            interested: 0,
+            creator: "!xelaKL"
+        });
+
+        // Add SentiFam Poka Night - Fire returns! event for Oct 24 that appears in both Games and Community filters
+        events.push({
+            id: 1017,
+            title: "SentiFam Poka Night - Fire returns!",
+            date: "2025-10-24",
+            time: "19:00 - 20:00",
+            location: "Discord Stage Channel 'Ukrainian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "I invite everyone to an epic battle of cards and luck! Rules - sharp as a blade: Nickname in game = nickname in Discord. No variations. Not in Sentient Discord? Fix it quickly! Late? 10 minutes - and that's it. Call your gang. The more - the crazier! These are not just cards. This is code. Glory. Stories whispered every Friday. Are you bluffing or already in the game? Registration: https://www.pokernow.club/mtt/poker-sentifam-E8rfWQp5ko",
+            host: "Sentient",
+            interested: 0,
+            creator: "zloyarab"
+        });
+
+        // Add Sentient KARAOKE! event for Oct 24 that appears in both Games and Community filters
+        events.push({
+            id: 1018,
+            title: "Sentient KARAOKE!",
+            date: "2025-10-24",
+            time: "20:00 - 22:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Ready to grab the mic and show who's the karaoke king? Whether you're a rock star or just love singing your favorite track from the heart — come for good vibes and great mood!",
+            host: "Sentient",
+            interested: 0,
+            creator: "KUZY"
+        });
+
+        // Add Playing kirka.io event for Oct 25 that appears in both Games and Community filters
+        events.push({
+            id: 1019,
+            title: "Playing kirka.io",
+            date: "2025-10-25",
+            time: "20:00 - 21:00",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "We are waiting for everyone for a fun time! There will be communication and 3 game rounds, in each of which you can get a CODE for access to a closed AI test. Come in, win, get the code and become part of our family 😉",
+            host: "Sentient",
+            interested: 135,
+            creator: "Quality"
+        });
+
+        // Add Poker with Dobby event for Oct 25 that appears in both Games and Community filters
+        events.push({
+            id: 1020,
+            title: "Poker with Dobby",
+            date: "2025-10-25",
+            time: "21:00 - 22:30",
+            location: "Discord Stage Channel 'Russian Stage'",
+            category: "Game Event", // ensures it shows in Games filter
+            type: "community", // ensures it shows in Community filter
+            description: "Poker on Saturdays with Vikiche. If you don't know the rules or don't know how to play, it's not a problem 😎 I'll tell you everything on stage during the tournament ❤️ And maybe you'll even learn something new for yourself 🫶 Registration link: Will be 2-5 hours before the start in the #announcement channel 🔥 Come, it will be fun 😉",
+            host: "Sentient",
+            interested: 0,
+            creator: "Viki"
+        });
+        
+        // Initialize calendar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme is already applied by preloadThemeState, just update icons
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.querySelector('.theme-icon');
+            const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+            const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+            
+            // Ensure theme is properly applied to both html and body
+            const html = document.documentElement;
+            if (savedTheme === 'dark') {
+                html.classList.add('dark-theme');
+                document.body.classList.add('dark-theme');
+                if (themeIcon) themeIcon.textContent = '☀️';
+                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '☀️';
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+            } else {
+                html.classList.remove('dark-theme');
+                document.body.classList.remove('dark-theme');
+                if (themeIcon) themeIcon.textContent = '🌙';
+                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '🌙';
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+            }
+            
+            // Force immediate DOM update for iOS/macOS
+            document.body.offsetHeight;
+            html.offsetHeight;
+            
+            renderCalendar();
+            loadChatState();
+            initMobileScroll();
+        });
+
+        // Initialize mobile scroll functionality
+        function initMobileScroll() {
+            const scrollWrapper = document.querySelector('.calendar-scroll-wrapper');
+            if (!scrollWrapper) return;
+
+            // Only apply mobile scroll enhancements on mobile devices
+            if (window.innerWidth <= 768) {
+                // Add touch event listeners for better mobile scrolling
+                let isScrolling = false;
+                let startX = 0;
+                let scrollLeft = 0;
+
+                scrollWrapper.addEventListener('touchstart', function(e) {
+                    isScrolling = true;
+                    startX = e.touches[0].pageX - scrollWrapper.offsetLeft;
+                    scrollLeft = scrollWrapper.scrollLeft;
+                });
+
+                scrollWrapper.addEventListener('touchmove', function(e) {
+                    if (!isScrolling) return;
+                    e.preventDefault();
+                    const x = e.touches[0].pageX - scrollWrapper.offsetLeft;
+                    const walk = (x - startX) * 2; // Scroll speed multiplier
+                    scrollWrapper.scrollLeft = scrollLeft - walk;
+                });
+
+                scrollWrapper.addEventListener('touchend', function() {
+                    isScrolling = false;
+                });
+
+                // Add momentum scrolling
+                scrollWrapper.style.webkitOverflowScrolling = 'touch';
+                
+                // Ensure scrollbar is always visible on mobile
+                scrollWrapper.style.overflowX = 'scroll';
+                scrollWrapper.style.scrollbarWidth = 'auto';
+                scrollWrapper.style.msOverflowStyle = 'scrollbar';
+            }
+        }
+
+        // Handle window resize for mobile scroll
+        window.addEventListener('resize', function() {
+            // Reinitialize mobile scroll on orientation change
+            setTimeout(initMobileScroll, 100);
+        });
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const monthDisplay = document.getElementById('currentMonth');
+            
+            // Clear existing days (keep headers)
+            const headers = grid.querySelectorAll('.calendar-day-header');
+            grid.innerHTML = '';
+            headers.forEach(header => grid.appendChild(header));
+            
+            // Update month display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            monthDisplay.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Update navigation button states
+            updateNavigationButtons();
+            
+            // Generate calendar for October only
+            // October 1st will be Wednesday, 2nd will be Thursday, etc.
+            const octoberDays = 31; // October has 31 days
+            
+            // Generate calendar days starting from October 1st
+            for (let day = 1; day <= octoberDays; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                // Add day number
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = day;
+                dayElement.appendChild(dayNumber);
+                
+                // Add events for this day
+                const dayDate = new Date(currentYear, currentMonth, day);
+                const dayEvents = getEventsForDate(dayDate);
+                dayEvents.forEach(event => {
+                    if (shouldShowEvent(event)) {
+                        const eventElement = document.createElement('div');
+                        eventElement.className = `event ${event.type}`;
+                        eventElement.textContent = event.title;
+                        eventElement.onclick = () => showEventModal(event);
+                        eventElement.title = event.title;
+                        dayElement.appendChild(eventElement);
+                    }
+                });
+                
+                grid.appendChild(dayElement);
+            }
+        }
+
+        function getEventsForDate(date) {
+            // Use local date instead of UTC to avoid timezone issues
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const dateString = `${year}-${month}-${day}`;
+            
+            return events.filter(event => event.date === dateString);
+        }
+
+        function shouldShowEvent(event) {
+            if (activeFilter === 'all') return true;
+            if (activeFilter === 'community') {
+                // Show community events and community-wide conferences
+                return event.type === 'community' || event.category === 'Conference Event';
+            }
+            if (activeFilter === 'games') {
+                // Show events with Game Event or Gaming Event category
+                return event.category === 'Game Event' || event.category === 'Gaming Event';
+            }
+            if (activeFilter === 'conference') {
+                // Show conferences by category
+                return event.category === 'Conference Event';
+            }
+            return event.type === activeFilter;
+        }
+
+        function filterEvents(type) {
+            activeFilter = type;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Re-render calendar
+            renderCalendar();
+        }
+
+        function previousMonth() {
+            // Don't allow navigation before September 2025
+            if (currentMonth <= 8 && currentYear <= 2025) {
+                return;
+            }
+            
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            // Don't allow navigation beyond September 2025
+            if (currentMonth >= 8 && currentYear >= 2025) {
+                return;
+            }
+            
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        }
+
+        function updateNavigationButtons() {
+            const nextBtn = document.querySelector('.calendar-nav-btn[onclick="nextMonth()"]');
+            const prevBtn = document.querySelector('.calendar-nav-btn[onclick="previousMonth()"]');
+            
+            // Disable next button if we're at September 2025 or later
+            if (currentMonth >= 8 && currentYear >= 2025) {
+                nextBtn.style.opacity = '0.5';
+                nextBtn.style.cursor = 'not-allowed';
+                nextBtn.style.pointerEvents = 'none';
+            } else {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.cursor = 'pointer';
+                nextBtn.style.pointerEvents = 'auto';
+            }
+            
+            // Disable previous button if we're at September 2025 or earlier
+            if (currentMonth <= 8 && currentYear <= 2025) {
+                prevBtn.style.opacity = '0.5';
+                prevBtn.style.cursor = 'not-allowed';
+                prevBtn.style.pointerEvents = 'none';
+            } else {
+                prevBtn.style.opacity = '1';
+                prevBtn.style.cursor = 'pointer';
+                prevBtn.style.pointerEvents = 'auto';
+            }
+        }
+
+        function showEventModal(event) {
+            const modal = document.getElementById('eventModal');
+            const title = document.getElementById('modalEventTitle');
+            const details = document.getElementById('modalEventDetails');
+            const description = document.getElementById('modalEventDescription');
+            
+            title.textContent = event.title;
+            
+            details.innerHTML = `
+                <div class="event-detail">📅 ${event.date}</div>
+                <div class="event-detail">⏰ ${event.time}</div>
+                <div class="event-detail">📍 ${event.location}</div>
+                <div class="event-detail">🏷️ ${event.category}</div>
+            `;
+            
+            description.textContent = event.description;
+            
+            modal.classList.add('active');
+        }
+
+        function closeEventModal() {
+            const modal = document.getElementById('eventModal');
+            modal.classList.remove('active');
+        }
+
+        function addToCalendar() {
+            // Implementation for adding to calendar
+            alert('Event added to your calendar!');
+        }
+
+        function shareEvent() {
+            // Implementation for sharing event
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Sentient Event',
+                    text: 'Check out this event!',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
+        }
+
+        // Theme Toggle Functionality - Enhanced and Stable for iOS/macOS
+        function toggleTheme() {
+            const body = document.body;
+            const html = document.documentElement;
+            const themeIcon = document.querySelector('.theme-icon');
+            const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+            const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+            
+            // Prevent multiple rapid clicks
+            if (body.classList.contains('theme-switching')) {
+                return;
+            }
+            
+            body.classList.add('theme-switching');
+            html.classList.add('theme-switching');
+            
+            const isDark = body.classList.contains('dark-theme');
+            let currentTheme = 'light';
+            
+            // Force immediate theme application to prevent partial changes
+            if (isDark) {
+                // Switch to light theme
+                currentTheme = 'light';
+                
+                // Remove dark theme from all elements simultaneously
+                body.classList.remove('dark-theme');
+                html.classList.remove('dark-theme');
+                
+                // Force immediate DOM update for iOS/macOS
+                body.offsetHeight;
+                html.offsetHeight;
+                
+                if (themeIcon) {
+                    themeIcon.classList.add('changing');
+                    themeIcon.textContent = '🌙';
+                }
+                if (sidebarThemeIcon) {
+                    sidebarThemeIcon.classList.add('changing');
+                    sidebarThemeIcon.textContent = '🌙';
+                }
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+            } else {
+                // Switch to dark theme
+                currentTheme = 'dark';
+                
+                // Add dark theme to all elements simultaneously
+                body.classList.add('dark-theme');
+                html.classList.add('dark-theme');
+                
+                // Force immediate DOM update for iOS/macOS
+                body.offsetHeight;
+                html.offsetHeight;
+                
+                if (themeIcon) {
+                    themeIcon.classList.add('changing');
+                    themeIcon.textContent = '☀️';
+                }
+                if (sidebarThemeIcon) {
+                    sidebarThemeIcon.classList.add('changing');
+                    sidebarThemeIcon.textContent = '☀️';
+                }
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+            }
+            
+            // Save theme to localStorage
+            localStorage.setItem('theme', currentTheme);
+            
+            // Broadcast theme change to other tabs/windows
+            if (typeof BroadcastChannel !== 'undefined') {
+                try {
+                    const channel = new BroadcastChannel('theme-sync');
+                    channel.postMessage({
+                        type: 'theme_change',
+                        theme: currentTheme,
+                        timestamp: Date.now()
+                    });
+                } catch (error) {
+                    console.log('BroadcastChannel not available:', error.message);
+                }
+            }
+            
+            // Remove switching classes after transition
+            setTimeout(() => {
+                body.classList.remove('theme-switching');
+                html.classList.remove('theme-switching');
+                if (themeIcon) themeIcon.classList.remove('changing');
+                if (sidebarThemeIcon) sidebarThemeIcon.classList.remove('changing');
+            }, 400);
+        }
+
+        // Enhanced theme preload with proper state management for iOS/macOS
+        function preloadThemeState() {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                const currentTheme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+                
+                // Only apply if there's a saved theme and it's different from current
+                if (savedTheme && savedTheme !== currentTheme) {
+                    console.log('Preloading theme:', savedTheme);
+                    
+                    if (savedTheme === 'dark') {
+                        document.documentElement.classList.add('dark-theme');
+                        document.body.classList.add('dark-theme');
+                    } else {
+                        document.documentElement.classList.remove('dark-theme');
+                        document.body.classList.remove('dark-theme');
+                    }
+                    
+                    // Force immediate DOM update for iOS/macOS
+                    document.body.offsetHeight;
+                    document.documentElement.offsetHeight;
+                }
+            } catch (error) {
+                console.log('Error in preloadThemeState:', error.message);
+            }
+        }
+
+        // Apply theme immediately when script loads
+        preloadThemeState();
+
+        // Mobile navigation
+        function toggleMobileNav() {
+            const sidebar = document.getElementById('sidebarNav');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+            }
+        }
+
+        function closeMobileNav() {
+            const sidebar = document.getElementById('sidebarNav');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('eventModal');
+            if (event.target === modal) {
+                closeEventModal();
+            }
+        });
+
+        // Add click event listeners to sidebar links
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav-item a');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    closeMobileNav();
+                });
+            });
+        });
+
+        // Chat functionality
+        function toggleChat() {
+            const popup = document.getElementById('chatPopup');
+            popup.classList.toggle('active');
+            
+            // Track activity only on desktop (not mobile)
+            if (typeof trackActivity === 'function' && window.innerWidth > 768) {
+                const action = popup.classList.contains('active') ? 'opened' : 'closed';
+                trackActivity('chat_interaction', `Chat ${action}`);
+            }
+        }
+
+        function handleChatOption(option) {
+            const responses = {
+                'news': 'Here are the latest news updates! Check out the main feed for the most recent articles about Sentient ecosystem developments.',
+                'help': 'I\'m here to help! You can browse news articles, learn about community projects, and find resources. What specific topic interests you?',
+                'community': 'This is a community-driven project! We\'re not officially affiliated with Sentient, but we\'re passionate about sharing ecosystem updates.',
+                'technical': 'For technical questions, I recommend checking our latest articles about AI contracts, DeFi partnerships, and development updates.'
+            };
+            
+            const chatBody = document.querySelector('.chat-body');
+            const newMessage = document.createElement('div');
+            newMessage.className = 'chat-message';
+            newMessage.textContent = responses[option] || 'Thanks for your interest!';
+            chatBody.appendChild(newMessage);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            
+            // Save chat state
+            saveChatState(option);
+            
+            // Track activity only on desktop (not mobile)
+            if (typeof trackActivity === 'function' && window.innerWidth > 768) {
+                const optionNames = {
+                    'news': 'News',
+                    'help': 'Help',
+                    'community': 'Community', 
+                    'technical': 'Technical'
+                };
+                trackActivity('chat_option', `Selected: ${optionNames[option] || option}`);
+            }
+        }
+
+        // Close chat when clicking outside
+        document.addEventListener('click', function(event) {
+            const chatWidget = document.querySelector('.chat-widget');
+            const chatPopup = document.getElementById('chatPopup');
+            
+            if (!chatWidget.contains(event.target) && chatPopup.classList.contains('active')) {
+                chatPopup.classList.remove('active');
+            }
+        });
+
+        // Chat state management with synchronization
+        function saveChatState(option) {
+            const chatHistory = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+            const timestamp = new Date().toISOString();
+            
+            // Add new interaction
+            chatHistory.push({
+                option: option,
+                timestamp: timestamp,
+                page: window.location.pathname
+            });
+            
+            // Keep only last 10 interactions
+            if (chatHistory.length > 10) {
+                chatHistory.splice(0, chatHistory.length - 10);
+            }
+            
+            localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+            
+            // Broadcast to other tabs/windows for synchronization
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('chat-sync');
+                channel.postMessage({
+                    type: 'chat_update',
+                    data: chatHistory
+                });
+            }
+        }
+
+        function loadChatState() {
+            const chatHistory = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+            const chatBody = document.querySelector('.chat-body');
+            
+            if (chatHistory.length > 0 && chatBody) {
+                // Add previous interactions to chat
+                chatHistory.forEach(interaction => {
+                    const responses = {
+                        'news': 'Here are the latest news updates! Check out the main feed for the most recent articles about Sentient ecosystem developments.',
+                        'help': 'I\'m here to help! You can browse news articles, learn about community projects, and find resources. What specific topic interests you?',
+                        'community': 'This is a community-driven project! We\'re not officially affiliated with Sentient, but we\'re passionate about sharing ecosystem updates.',
+                        'technical': 'For technical questions, I recommend checking our latest articles about AI contracts, DeFi partnerships, and development updates.'
+                    };
+                    
+                    const message = document.createElement('div');
+                    message.className = 'chat-message';
+                    message.textContent = responses[interaction.option] || 'Thanks for your interest!';
+                    chatBody.appendChild(message);
+                });
+                
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        // Activity tracking function
+        function trackActivity(type, description, link = null) {
+            // Simple activity tracking for chat interactions
+            const activity = {
+                id: Date.now(),
+                type: type,
+                description: description,
+                link: link,
+                timestamp: new Date().toISOString(),
+                timeAgo: 'just now'
+            };
+            
+            // Store in localStorage for consistency
+            const activities = JSON.parse(localStorage.getItem('userActivities') || '[]');
+            activities.push(activity);
+            
+            // Keep only last 50 activities
+            if (activities.length > 50) {
+                activities.splice(0, activities.length - 50);
+            }
+            
+            localStorage.setItem('userActivities', JSON.stringify(activities));
+        }
+
+        // Apply saved theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.documentElement.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</body>
+</html>

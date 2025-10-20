@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOBBY SUMMER VIBES ART CONTEST - Sentient Hub</title>
+    <link rel="icon" type="image/svg+xml" href="images/png2.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="images/png2.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #f8fafc;
+            --secondary-bg: rgba(255, 255, 255, 0.7);
+            --accent-bg: rgba(255, 255, 255, 0.5);
+            --primary-text: #1e293b;
+            --secondary-text: #475569;
+            --accent-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --summer-orange: #f97316;
+            --summer-yellow: #eab308;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 25%, #fdba74 50%, #fb923c 75%, #f97316 100%);
+            color: var(--primary-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body.dark-theme {
+            background: #0f1419 !important;
+        }
+        
+        body.dark-theme::before {
+            background: 
+                radial-gradient(ellipse 30% 40% at 15% 25%, rgba(249, 115, 22, 0.08) 0%, rgba(249, 115, 22, 0.04) 30%, transparent 60%),
+                radial-gradient(ellipse 25% 35% at 85% 75%, rgba(234, 179, 8, 0.06) 0%, rgba(234, 179, 8, 0.03) 25%, transparent 55%),
+                radial-gradient(ellipse 20% 30% at 70% 15%, rgba(254, 215, 170, 0.05) 0%, rgba(254, 215, 170, 0.02) 20%, transparent 50%) !important;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(234, 179, 8, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(254, 215, 170, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 
+                0 4px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover svg {
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+            transform: scale(1.05);
+        }
+
+        .logo svg path {
+            fill: rgba(30, 41, 59, 0.8);
+            transition: fill 0.3s ease;
+        }
+
+        .logo:hover svg path {
+            fill: rgba(30, 41, 59, 1);
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-text);
+            text-decoration: none;
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-text);
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--secondary-text);
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-item a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-item a:hover,
+        .nav-item a.active {
+            color: var(--primary-text);
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-item a.active::after,
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        /* Soon Badge Styles */
+        .soon-badge {
+            color: #ffd700;
+            font-size: 12px;
+            font-weight: 600;
+            animation: glow-pulse 2s ease-in-out infinite;
+            /* iOS-optimized glow effect */
+            filter: drop-shadow(0 0 8px #ffd700);
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 5px #ffd700) drop-shadow(0 0 10px #ffd700);
+                opacity: 0.8;
+            }
+            50% {
+                filter: drop-shadow(0 0 12px #ffd700) drop-shadow(0 0 20px #ffd700);
+                opacity: 1;
+            }
+        }
+
+        /* iOS-specific optimizations for soon-badge */
+        @supports (-webkit-touch-callout: none) {
+            .soon-badge {
+                filter: drop-shadow(0 0 6px #ffd700);
+                animation: glow-pulse-ios 2s ease-in-out infinite;
+            }
+
+            @keyframes glow-pulse-ios {
+                0%, 100% {
+                    filter: drop-shadow(0 0 4px #ffd700);
+                    opacity: 0.9;
+                }
+                50% {
+                    filter: drop-shadow(0 0 8px #ffd700);
+                    opacity: 1;
+                }
+            }
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(156, 163, 175, 0.3), 0 0 15px rgba(156, 163, 175, 0.2);
+            backdrop-filter: blur(10px);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.4),
+                1px -1px 0 rgba(108, 117, 125, 0.4),
+                -1px 1px 0 rgba(108, 117, 125, 0.4),
+                1px 1px 0 rgba(108, 117, 125, 0.4),
+                0 0 8px rgba(156, 163, 175, 0.6);
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(156, 163, 175, 0.4), 0 0 25px rgba(156, 163, 175, 0.3);
+            background: linear-gradient(135deg, #ffffff, #f1f3f4);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.6),
+                1px -1px 0 rgba(108, 117, 125, 0.6),
+                -1px 1px 0 rgba(108, 117, 125, 0.6),
+                1px 1px 0 rgba(108, 117, 125, 0.6),
+                0 0 12px rgba(156, 163, 175, 0.8);
+        }
+
+        .chat-popup {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: var(--secondary-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .chat-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .chat-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            color: var(--success-color);
+        }
+
+        .chat-body {
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chat-actions {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chat-btn {
+            background: rgba(139, 157, 195, 0.1);
+            color: var(--accent-color);
+            border: 1px solid rgba(139, 157, 195, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:hover {
+            background: rgba(139, 157, 195, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        /* Mobile Navigation Toggle */
+        .mobile-nav-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hide mobile nav toggle on desktop */
+        @media (min-width: 769px) {
+            .mobile-nav-toggle {
+                display: none !important;
+            }
+        }
+
+        .mobile-nav-icon {
+            font-size: 20px;
+            color: var(--primary-text);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .theme-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover .theme-icon {
+            transform: rotate(20deg);
+        }
+
+        /* Dark theme styles */
+        body.dark-theme {
+            --primary-bg: #0f1419;
+            --secondary-bg: rgba(30, 41, 59, 0.7);
+            --accent-bg: rgba(30, 41, 59, 0.5);
+            --primary-text: #f1f5f9;
+            --secondary-text: #cbd5e1;
+            --accent-color: #94a3b8;
+        }
+
+        body.dark-theme .header {
+            background: rgba(15, 15, 15, 0.95) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+        }
+
+        body.dark-theme .logo {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--primary-text);
+        }
+
+        body.dark-theme .theme-toggle {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .theme-toggle:hover {
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.08);
+        }
+
+        /* Dark theme logo styles */
+        body.dark-theme .logo {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-theme .logo:hover {
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-theme .logo svg {
+            filter: none;
+        }
+
+        body.dark-theme .logo:hover svg {
+            filter: none;
+        }
+
+        body.dark-theme .logo svg path {
+            fill: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .logo:hover svg path {
+            fill: rgba(255, 255, 255, 1);
+        }
+
+        body.dark-theme .brand-name {
+            color: var(--primary-text);
+        }
+
+        /* Dark theme title styles */
+        body.dark-theme .page-title {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 20%, #e2e8f0 40%, #cbd5e1 60%, #94a3b8 80%, #ffffff 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: enhanced-gradient-flow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        /* Main content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+
+        .back-button:hover {
+            color: var(--primary-text);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .summer-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 400px;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 25%, #dc2626 50%, #ea580c 75%, #f97316 100%);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: enhanced-gradient-flow 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+            letter-spacing: -0.02em;
+            position: relative;
+            text-align: center;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: var(--secondary-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .reading-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            color: var(--secondary-text);
+            margin-top: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* SVG Image Styling */
+        .title-svg-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .title-svg {
+            width: 300px;
+            height: 300px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+            transition: all 0.3s ease;
+        }
+
+        .title-svg:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes enhanced-gradient-flow {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 25%;
+            }
+            50% {
+                background-position: 100% 75%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        /* Contest content */
+        .contest-content {
+            background: var(--secondary-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .contest-section {
+            margin-bottom: 40px;
+        }
+
+        .contest-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--summer-orange);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guidelines-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .guidelines-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .guidelines-list li:last-child {
+            border-bottom: none;
+        }
+
+        .guidelines-list li::before {
+            content: '🎨';
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .submission-steps {
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            background: var(--summer-orange);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .deadline-box {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 179, 8, 0.1));
+            border: 2px solid var(--summer-orange);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .deadline-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--summer-orange);
+            margin-bottom: 8px;
+        }
+
+        .deadline-date {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .rewards-section {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(234, 179, 8, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .reward-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 8px 0;
+        }
+
+        .reward-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .reward-icon {
+            font-size: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--secondary-text);
+            font-size: 14px;
+        }
+
+        /* Made by credit */
+        .made-by-credit {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 11px;
+            color: var(--secondary-text);
+            opacity: 0.6;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .made-by-credit:hover {
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .dark-theme .made-by-credit {
+            background: rgba(26, 26, 26, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d1d5db;
+        }
+
+        .dark-theme .made-by-credit:hover {
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Dark theme styles for submission steps */
+        body.dark-theme .step {
+            color: rgba(241, 245, 249, 0.7);
+        }
+
+        body.dark-theme .step strong {
+            color: rgba(241, 245, 249, 0.85);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            left: -280px;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2000;
+            transition: left 0.3s ease;
+            box-shadow: 
+                4px 0 32px rgba(0, 0, 0, 0.1),
+                inset -1px 0 0 rgba(255, 255, 255, 0.5);
+            overflow-y: auto;
+        }
+
+        .sidebar-nav.active {
+            left: 0;
+        }
+
+        .sidebar-nav-header {
+            padding: 30px 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sidebar-nav-close {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            margin-left: auto;
+        }
+
+        .sidebar-nav-close:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .sidebar-nav-menu {
+            padding: 20px 0 80px 0;
+            list-style: none;
+        }
+
+        .sidebar-nav-item {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav-item a:hover,
+        .sidebar-nav-item a.active {
+            color: var(--primary-text);
+            background: rgba(255, 255, 255, 0.3);
+            border-left-color: var(--accent-color);
+        }
+
+        .sidebar-nav-item a::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sidebar-nav-item:nth-child(1) a::before {
+            content: '📰';
+        }
+
+        .sidebar-nav-item:nth-child(2) a::before {
+            content: '👥';
+        }
+
+        .sidebar-nav-item:nth-child(3) a::before {
+            content: '📅';
+        }
+
+        /* Sidebar Theme Toggle */
+        .sidebar-theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 0 25px;
+        }
+
+        .sidebar-theme-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--secondary-text);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-theme-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--primary-text);
+            transform: translateY(-1px);
+        }
+
+        .sidebar-theme-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-theme-btn:hover .sidebar-theme-icon {
+            transform: rotate(20deg);
+        }
+
+        .sidebar-theme-text {
+            flex: 1;
+            text-align: left;
+        }
+
+
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Dark theme sidebar styles */
+        body.dark-theme .sidebar-nav {
+            background: rgba(15, 15, 15, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        body.dark-theme .sidebar-nav-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .sidebar-nav-item a:hover,
+        body.dark-theme .sidebar-nav-item a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+
+
+        body.dark-theme .sidebar-nav-close {
+            background: rgba(30, 30, 30, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .sidebar-nav-close:hover {
+            background: rgba(40, 40, 40, 0.95) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        body.dark-theme .sidebar-theme-btn {
+            background: rgba(15, 15, 15, 0.8) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: var(--secondary-text) !important;
+        }
+
+        body.dark-theme .sidebar-theme-btn:hover {
+            background: rgba(30, 30, 30, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+            color: var(--primary-text) !important;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            .mobile-nav-toggle {
+                display: flex;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .main-container {
+                padding: 20px;
+            }
+            
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .contest-content {
+                padding: 24px;
+            }
+            
+            .nav-container {
+                padding: 15px 20px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 12px;
+                min-height: 60px;
+                position: relative;
+            }
+
+            .chat-widget {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .chat-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .chat-popup {
+                width: calc(100vw - 40px);
+                max-width: 320px;
+                height: 400px;
+                bottom: 70px;
+                right: 10px;
+            }
+
+            .chat-header {
+                padding: 15px;
+            }
+
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .chat-info h3 {
+                font-size: 14px;
+            }
+
+            .chat-status {
+                font-size: 11px;
+            }
+
+            .chat-body {
+                padding: 15px;
+                height: 250px;
+            }
+
+            .chat-message {
+                padding: 10px 12px;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .chat-actions {
+                padding: 15px;
+                gap: 8px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+
+            .chat-btn {
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 8px;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                min-height: 36px;
+                transition: all 0.2s ease;
+            }
+
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            .mobile-nav-toggle,
+            .theme-toggle {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                transition: all 0.2s ease;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: absolute;
+            }
+            
+            .mobile-nav-toggle {
+                left: 20px;
+            }
+            
+            .theme-toggle {
+                right: 20px;
+            }
+
+            .dark-theme .mobile-nav-toggle,
+            .dark-theme .theme-toggle {
+                background: rgba(30, 30, 30, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            }
+
+            .dark-theme .mobile-nav-icon {
+                color: #ffffff !important;
+            }
+
+            .mobile-nav-toggle:hover,
+            .theme-toggle:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+            .dark-theme .mobile-nav-toggle:hover,
+            .dark-theme .theme-toggle:hover {
+                background: rgba(40, 40, 40, 0.95);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+
+            .mobile-nav-icon,
+            .theme-icon {
+                font-size: 18px;
+                line-height: 1;
+            }
+
+            .brand-section {
+                flex: 0 1 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 10px 14px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                min-height: 56px;
+                position: relative;
+            }
+            
+            .mobile-nav-toggle, .theme-toggle {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: absolute;
+            }
+            
+            .mobile-nav-toggle {
+                left: 14px;
+            }
+            
+            .theme-toggle {
+                right: 14px;
+            }
+            
+            .dark-theme .mobile-nav-toggle, .dark-theme .theme-toggle {
+                background: rgba(30, 30, 30, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            }
+            
+            .mobile-nav-toggle:hover, .theme-toggle:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                background: rgba(255, 255, 255, 0.95);
+            }
+            
+            .dark-theme .mobile-nav-toggle:hover, .dark-theme .theme-toggle:hover {
+                background: rgba(40, 40, 40, 0.95);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            }
+            
+            .mobile-nav-icon, .theme-icon {
+                font-size: 16px;
+                line-height: 1;
+            }
+            
+            .brand-name {
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: -0.01em;
+            }
+            
+            .brand-subtitle {
+                font-size: 10px;
+                font-weight: 400;
+                opacity: 0.7;
+                margin-top: 1px;
+            }
+            
+            .logo {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                flex-shrink: 0;
+            }
+            
+            .logo svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .chat-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .chat-popup {
+                width: calc(100vw - 30px);
+                max-width: 280px;
+                height: 400px;
+                right: 8px;
+                bottom: 60px;
+                left: auto;
+            }
+
+            .chat-header {
+                padding: 12px;
+            }
+
+            .chat-avatar {
+                width: 35px;
+                height: 35px;
+            }
+
+            .chat-info h3 {
+                font-size: 13px;
+            }
+
+            .chat-status {
+                font-size: 10px;
+            }
+
+            .chat-body {
+                padding: 12px;
+                height: 220px;
+            }
+
+            .chat-message {
+                padding: 8px 10px;
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+
+            .chat-actions {
+                padding: 12px;
+                gap: 6px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+
+            .chat-btn {
+                padding: 6px 10px;
+                font-size: 10px;
+                border-radius: 6px;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                min-height: 32px;
+                transition: all 0.2s ease;
+            }
+
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        /* Article Meta Styles */
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            font-size: 14px;
+            color: var(--accent-color);
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .article-badge {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            /* Removed text-transform: uppercase to make it "New Contest" instead of "NEW CONTEST" */
+            letter-spacing: 0.5px;
+        }
+
+        /* Dark theme article meta styles */
+        body.dark-theme .article-meta {
+            color: var(--accent-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .article-badge {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+        }
+
+        .new-badge {
+            color: #3b82f6;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 2px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-left: 6px;
+            animation: new-pulse 3s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes new-pulse {
+            0%, 100% {
+                background: rgba(59, 130, 246, 0.1);
+                border-color: rgba(59, 130, 246, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                background: rgba(59, 130, 246, 0.2);
+                border-color: rgba(59, 130, 246, 0.5);
+                transform: scale(1.05);
+            }
+        }
+
+        body.dark-theme .new-badge {
+            color: #3b82f6 !important;
+            background: rgba(59, 130, 246, 0.15) !important;
+            border: 1px solid rgba(59, 130, 246, 0.3) !important;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.2) !important;
+        }
+
+        body.dark-theme .new-badge:hover {
+            background: rgba(59, 130, 246, 0.25) !important;
+            border-color: rgba(59, 130, 246, 0.5) !important;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3) !important;
+        }
+
+        /* Mobile Sidebar New Badge */
+        @media (max-width: 768px) {
+            .sidebar-nav .new-badge {
+                color: #3b82f6;
+                font-size: 10px;
+                font-weight: 700;
+                background: rgba(59, 130, 246, 0.1);
+                padding: 1px 4px;
+                border-radius: 6px;
+                border: 1px solid rgba(59, 130, 246, 0.3);
+                margin-left: 4px;
+                animation: new-pulse 3s ease-in-out infinite;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            body.dark-theme .sidebar-nav .new-badge {
+                color: #3b82f6 !important;
+                background: rgba(59, 130, 246, 0.15) !important;
+                border: 1px solid rgba(59, 130, 246, 0.3) !important;
+                box-shadow: 0 0 6px rgba(59, 130, 246, 0.2) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <!-- Mobile Navigation Toggle (Left) -->
+            <button class="mobile-nav-toggle" onclick="toggleMobileNav()">
+                <span class="mobile-nav-icon">☰</span>
+            </button>
+            
+            <div class="logo-section">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <div class="logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 1024 1024">
+                            <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none">
+                                <path d="M3019 8767 c-24 -13 -57 -43 -74 -66 l-30 -43 -5 -521 -5 -522 -34 -63 c-42 -77 -104 -134 -180 -164 -56 -23 -59 -23 -568 -24 -585 -1 -561 2 -618 -89 l-30 -48 -3 -561 c-2 -386 0 -573 8 -599 14 -49 65 -106 115 -128 37 -17 79 -19 584 -19 402 0 554 3 585 12 53 16 118 81 134 134 9 30 12 172 12 527 0 466 1 489 21 541 27 73 96 148 167 183 l57 28 520 5 c513 5 520 5 555 27 48 29 76 61 95 105 13 32 15 114 15 597 0 370 -4 569 -11 588 -14 38 -67 92 -108 109 -28 12 -132 14 -596 14 l-562 0 -44 -23z"/>
+                                <path d="M6020 8779 c-46 -18 -92 -61 -111 -103 -17 -38 -19 -76 -19 -599 0 -481 2 -563 15 -595 19 -44 47 -76 95 -105 35 -22 42 -22 560 -27 l525 -5 61 -32 c72 -38 127 -95 163 -172 l26 -56 5 -522 5 -521 31 -39 c17 -21 46 -47 65 -58 33 -19 55 -20 584 -23 411 -2 561 0 594 9 58 16 125 81 140 134 15 54 15 1105 0 1158 -12 44 -59 101 -103 124 -28 15 -80 17 -481 15 -477 -3 -588 4 -656 38 -63 33 -134 104 -160 163 -24 52 -24 52 -29 574 l-5 521 -30 43 c-16 23 -50 53 -74 66 l-44 23 -566 -1 c-347 0 -576 -4 -591 -10z"/>
+                                <path d="M3885 6451 c-46 -21 -101 -79 -112 -119 -5 -15 -8 -261 -8 -547 l0 -520 23 -42 c25 -47 81 -90 127 -98 17 -2 235 -7 485 -9 391 -4 462 -7 502 -21 68 -24 145 -97 179 -170 l29 -60 0 -460 c0 -306 4 -473 11 -500 15 -52 82 -119 134 -134 53 -15 984 -15 1053 -1 58 13 115 57 142 111 19 37 20 60 20 559 0 568 1 562 -58 623 -56 59 -42 58 -560 60 l-477 2 -56 26 c-73 35 -128 85 -165 151 l-29 53 -5 485 c-6 538 -3 515 -74 578 -20 17 -52 36 -73 41 -24 7 -221 11 -543 11 -467 0 -508 -2 -545 -19z"/>
+                                <path d="M1595 4355 c-51 -18 -101 -72 -115 -124 -7 -28 -10 -220 -8 -604 l3 -563 27 -41 c15 -22 44 -51 65 -64 l38 -24 525 -5 525 -5 47 -23 c75 -38 134 -96 170 -170 l33 -67 5 -515 c3 -354 9 -523 16 -540 18 -40 60 -79 106 -100 41 -19 71 -20 589 -20 387 0 556 3 580 12 53 18 87 45 116 96 l27 46 -2 579 -2 580 -22 40 c-13 23 -43 55 -66 72 l-44 30 -526 5 -527 5 -56 28 c-74 36 -140 108 -168 180 -20 56 -21 71 -21 536 0 531 -2 550 -62 608 -67 65 -51 63 -660 63 -450 -1 -560 -4 -593 -15z"/>
+                                <path d="M7466 4355 c-43 -15 -92 -58 -110 -95 -7 -17 -13 -182 -16 -535 -5 -463 -7 -514 -24 -558 -25 -66 -113 -159 -178 -188 l-53 -24 -532 -5 -531 -5 -43 -30 c-23 -16 -53 -50 -66 -74 l-23 -44 0 -571 c0 -534 2 -574 19 -611 10 -22 31 -52 47 -67 62 -57 67 -58 653 -58 343 0 550 4 574 11 44 12 101 59 125 103 15 28 18 87 22 551 l5 520 27 55 c33 68 97 134 163 169 l50 26 525 5 c477 5 528 7 557 23 44 23 72 54 94 102 17 37 19 75 19 595 l0 555 -24 52 c-17 36 -38 60 -67 80 l-43 28 -565 2 c-462 2 -573 0 -605 -12z"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="brand-section">
+                        <span class="brand-name">Sentient Hub</span>
+                        <span class="brand-subtitle">Unofficial Community Project</span>
+                    </div>
+                </a>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">📰 News</a></li>
+                    <li class="nav-item"><a href="community.html">👥 Community</a></li>
+                    <li class="nav-item"><a href="activities_calendar.html">📅 Activities Calendar <span class="new-badge">(New)</span></a></li>
+                </ul>
+            </nav>
+            
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar Navigation -->
+    <div class="sidebar-overlay" onclick="closeMobileNav()"></div>
+    <nav class="sidebar-nav" id="sidebarNav">
+        <div class="sidebar-nav-header">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 1024 1024">
+                        <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none">
+                            <path d="M3019 8767 c-24 -13 -57 -43 -74 -66 l-30 -43 -5 -521 -5 -522 -34 -63 c-42 -77 -104 -134 -180 -164 -56 -23 -59 -23 -568 -24 -585 -1 -561 2 -618 -89 l-30 -48 -3 -561 c-2 -386 0 -573 8 -599 14 -49 65 -106 115 -128 37 -17 79 -19 584 -19 402 0 554 3 585 12 53 16 118 81 134 134 9 30 12 172 12 527 0 466 1 489 21 541 27 73 96 148 167 183 l57 28 520 5 c513 5 520 5 555 27 48 29 76 61 95 105 13 32 15 114 15 597 0 370 -4 569 -11 588 -14 38 -67 92 -108 109 -28 12 -132 14 -596 14 l-562 0 -44 -23z"/>
+                            <path d="M6020 8779 c-46 -18 -92 -61 -111 -103 -17 -38 -19 -76 -19 -599 0 -481 2 -563 15 -595 19 -44 47 -76 95 -105 35 -22 42 -22 560 -27 l525 -5 61 -32 c72 -38 127 -95 163 -172 l26 -56 5 -522 5 -521 31 -39 c17 -21 46 -47 65 -58 33 -19 55 -20 584 -23 411 -2 561 0 594 9 58 16 125 81 140 134 15 54 15 1105 0 1158 -12 44 -59 101 -103 124 -28 15 -80 17 -481 15 -477 -3 -588 4 -656 38 -63 33 -134 104 -160 163 -24 52 -24 52 -29 574 l-5 521 -30 43 c-16 23 -50 53 -74 66 l-44 23 -566 -1 c-347 0 -576 -4 -591 -10z"/>
+                            <path d="M3885 6451 c-46 -21 -101 -79 -112 -119 -5 -15 -8 -261 -8 -547 l0 -520 23 -42 c25 -47 81 -90 127 -98 17 -2 235 -7 485 -9 391 -4 462 -7 502 -21 68 -24 145 -97 179 -170 l29 -60 0 -460 c0 -306 4 -473 11 -500 15 -52 82 -119 134 -134 53 -15 984 -15 1053 -1 58 13 115 57 142 111 19 37 20 60 20 559 0 568 1 562 -58 623 -56 59 -42 58 -560 60 l-477 2 -56 26 c-73 35 -128 85 -165 151 l-29 53 -5 485 c-6 538 -3 515 -74 578 -20 17 -52 36 -73 41 -24 7 -221 11 -543 11 -467 0 -508 -2 -545 -19z"/>
+                            <path d="M1595 4355 c-51 -18 -101 -72 -115 -124 -7 -28 -10 -220 -8 -604 l3 -563 27 -41 c15 -22 44 -51 65 -64 l38 -24 525 -5 525 -5 47 -23 c75 -38 134 -96 170 -170 l33 -67 5 -515 c3 -354 9 -523 16 -540 18 -40 60 -79 106 -100 41 -19 71 -20 589 -20 387 0 556 3 580 12 53 18 87 45 116 96 l27 46 -2 579 -2 580 -22 40 c-13 23 -43 55 -66 72 l-44 30 -526 5 -527 5 -56 28 c-74 36 -140 108 -168 180 -20 56 -21 71 -21 536 0 531 -2 550 -62 608 -67 65 -51 63 -660 63 -450 -1 -560 -4 -593 -15z"/>
+                            <path d="M7466 4355 c-43 -15 -92 -58 -110 -95 -7 -17 -13 -182 -16 -535 -5 -463 -7 -514 -24 -558 -25 -66 -113 -159 -178 -188 l-53 -24 -532 -5 -531 -5 -43 -30 c-23 -16 -53 -50 -66 -74 l-23 -44 0 -571 c0 -534 2 -574 19 -611 10 -22 31 -52 47 -67 62 -57 67 -58 653 -58 343 0 550 4 574 11 44 12 101 59 125 103 15 28 18 87 22 551 l5 520 27 55 c33 68 97 134 163 169 l50 26 525 5 c477 5 528 7 557 23 44 23 72 54 94 102 17 37 19 75 19 595 l0 555 -24 52 c-17 36 -38 60 -67 80 l-43 28 -565 2 c-462 2 -573 0 -605 -12z"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="brand-section">
+                    <span class="brand-name">Sentient Hub</span>
+                    <span class="brand-subtitle">Navigation</span>
+                </div>
+            </div>
+            <button class="sidebar-nav-close" onclick="closeMobileNav()">
+                <span>✕</span>
+            </button>
+        </div>
+        <ul class="sidebar-nav-menu">
+            <li class="sidebar-nav-item">
+                <a href="index.html">News</a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="community.html">Community</a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="activities_calendar.html">Activities Calendar <span class="new-badge">(New)</span></a>
+            </li>
+        </ul>
+        
+        <!-- Theme Toggle in Sidebar -->
+        <div class="sidebar-theme-toggle">
+            <button class="sidebar-theme-btn" onclick="toggleTheme()">
+                <span class="sidebar-theme-icon">🌙</span>
+                <span class="sidebar-theme-text">Dark Theme</span>
+            </button>
+        </div>
+        
+
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-container">
+        <a href="community.html" class="back-button">
+            ← Back to Community
+        </a>
+        
+        <div class="page-header">
+            
+
+            <!-- SVG Image above title -->
+           <div class="title-svg-container">
+               <img src="images/file.svg" alt="Dobby Summer Art" class="title-svg">
+           </div>
+           <h1 class="page-title">DOBBY SUMMER VIBES ART CONTEST</h1>
+            <p class="page-subtitle">Get Ready for a Great Summer with Sentient! Show the world how Dobby enjoys summer in style!</p>
+            <div class="article-meta">
+                <span>📅 August 7, 2025</span>
+                <span>⏱️ 1 min read</span>
+                <span class="article-badge">New Contest</span>
+            </div>
+        </div>
+
+        <div class="contest-content">
+            <div class="contest-section">
+                <h2 class="section-title">🎯 Guidelines</h2>
+                <ul class="guidelines-list">
+                    <li><strong>Theme:</strong> "Summer Vibes" featuring Dobby</li>
+                    <li><strong>Medium:</strong> Any medium — digital, traditional, painting, drawing, etc.</li>
+                    <li><strong>Style:</strong> Be unique, fun, and creative</li>
+                    <li><strong>Tone:</strong> Keep it friendly and original</li>
+                </ul>
+            </div>
+
+            <div class="contest-section">
+                <h2 class="section-title">📝 Submit Your Art</h2>
+                <div class="submission-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>Post on X (Twitter)</strong> with hashtags #SentientAGI and #DobbySummer
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>Include your Discord username</strong> on your X post
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <strong>Drop your entry</strong> in the ⁠'artist-junior' or ⁠'artist-senior' on our Discord
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <strong>Mention "Art Contest Submission"</strong> when you post your work on Discord
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contest-section">
+                <div class="deadline-box">
+                    <div class="deadline-title">📅 Submission Deadline</div>
+                    <div class="deadline-date">August 23, 2025 at 4:59 PM UTC</div>
+                </div>
+            </div>
+
+            <div class="contest-section">
+                <h2 class="section-title">🎁 Rewards & Recognition</h2>
+                <div class="rewards-section">
+                    <div class="reward-item">
+                        <span class="reward-icon">⭐</span>
+                        <span>Additional points for higher AGI roles</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-icon">🏆</span>
+                        <span>Special mentions and spotlights for outstanding entries</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-icon">🌞</span>
+                        <span>Let's welcome summer with Sentient and Dobby</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="made-by-credit">Made by ransen9354</div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-toggle" onclick="toggleChat()">🤍</button>
+        <div class="chat-popup" id="chatPopup">
+            <div class="chat-header">
+                <div class="chat-avatar">
+                    <div style="font-size: 32px; line-height: 1; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">👨‍💻</div>
+                </div>
+                <div class="chat-info">
+                    <h3>Sentient Assistant</h3>
+                    <div class="chat-status">Online</div>
+                </div>
+            </div>
+            <div class="chat-body">
+                <div class="chat-message">
+                    👋 Hi! I'm here to help you navigate the Sentient ecosystem. How can I assist you today?
+                </div>
+                <div class="chat-message">
+                    I can help you with:
+                    <br>• Latest news and updates
+                    <br>• Community resources
+                    <br>• Technical questions
+                    <br>• Navigation assistance
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button class="chat-btn" onclick="handleChatOption('news')">📰 Latest News</button>
+                <button class="chat-btn" onclick="handleChatOption('help')">❓ Help</button>
+                <button class="chat-btn" onclick="handleChatOption('community')">👥 Community</button>
+                <button class="chat-btn" onclick="handleChatOption('technical')">🔧 Technical</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Immediately apply theme to prevent flash
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.querySelector('.theme-icon').textContent = '☀️';
+            }
+        })();
+
+        // Sidebar functionality
+        function toggleMobileNav() {
+            const sidebar = document.getElementById('sidebarNav');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent body scroll when sidebar is open
+            if (sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeMobileNav() {
+            const sidebar = document.getElementById('sidebarNav');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close sidebar when clicking on a link
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav-item a');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    closeMobileNav();
+                });
+            });
+        });
+
+        // Theme Toggle Functionality - Enhanced and Stable for iOS/macOS
+        function toggleTheme() {
+            const body = document.body;
+            const html = document.documentElement;
+            const themeIcon = document.querySelector('.theme-icon');
+            const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+            const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+            
+            // Prevent multiple rapid clicks
+            if (body.classList.contains('theme-switching')) {
+                return;
+            }
+            
+            body.classList.add('theme-switching');
+            html.classList.add('theme-switching');
+            
+            const isDark = body.classList.contains('dark-theme');
+            let currentTheme = 'light';
+            
+            // Force immediate theme application to prevent partial changes
+            if (isDark) {
+                // Switch to light theme
+                currentTheme = 'light';
+                
+                // Remove dark theme from all elements simultaneously
+                body.classList.remove('dark-theme');
+                html.classList.remove('dark-theme');
+                
+                // Force immediate DOM update for iOS/macOS
+                body.offsetHeight;
+                html.offsetHeight;
+                
+                if (themeIcon) {
+                    themeIcon.classList.add('changing');
+                    themeIcon.textContent = '🌙';
+                }
+                if (sidebarThemeIcon) {
+                    sidebarThemeIcon.classList.add('changing');
+                    sidebarThemeIcon.textContent = '🌙';
+                }
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+            } else {
+                // Switch to dark theme
+                currentTheme = 'dark';
+                
+                // Add dark theme to all elements simultaneously
+                body.classList.add('dark-theme');
+                html.classList.add('dark-theme');
+                
+                // Force immediate DOM update for iOS/macOS
+                body.offsetHeight;
+                html.offsetHeight;
+                
+                if (themeIcon) {
+                    themeIcon.classList.add('changing');
+                    themeIcon.textContent = '☀️';
+                }
+                if (sidebarThemeIcon) {
+                    sidebarThemeIcon.classList.add('changing');
+                    sidebarThemeIcon.textContent = '☀️';
+                }
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+            }
+            
+            // Save theme to localStorage
+            localStorage.setItem('theme', currentTheme);
+            
+            // Broadcast theme change to other tabs/windows
+            if (typeof BroadcastChannel !== 'undefined') {
+                try {
+                    const channel = new BroadcastChannel('theme-sync');
+                    channel.postMessage({
+                        type: 'theme_change',
+                        theme: currentTheme,
+                        timestamp: Date.now()
+                    });
+                } catch (error) {
+                    console.log('BroadcastChannel not available:', error.message);
+                }
+            }
+            
+            // Force another DOM update to ensure all changes are applied
+            requestAnimationFrame(() => {
+                body.offsetHeight;
+                html.offsetHeight;
+            });
+            
+            // Remove switching flag after a short delay
+            setTimeout(() => {
+                body.classList.remove('theme-switching');
+                html.classList.remove('theme-switching');
+                
+                // Remove changing class from icons after animation
+                if (themeIcon) themeIcon.classList.remove('changing');
+                if (sidebarThemeIcon) sidebarThemeIcon.classList.remove('changing');
+            }, 300);
+        }
+
+        // Chat functionality
+        function toggleChat() {
+            const popup = document.getElementById('chatPopup');
+            popup.classList.toggle('active');
+            
+            // Track activity only on desktop (not mobile)
+            if (window.innerWidth > 768) {
+                const action = popup.classList.contains('active') ? 'opened' : 'closed';
+                trackActivity('chat_interaction', `Chat ${action}`);
+            }
+        }
+
+        function handleChatOption(option) {
+            const responses = {
+                'news': 'Here are the latest news updates! Check out the main feed for the most recent articles about Sentient ecosystem developments.',
+                'help': 'I\'m here to help! You can browse news articles, learn about community projects, and find resources. What specific topic interests you?',
+                'community': 'This is a community-driven project! We\'re not officially affiliated with Sentient, but we\'re passionate about sharing ecosystem updates.',
+                'technical': 'For technical questions, I recommend checking our latest articles about AI contracts, DeFi partnerships, and development updates.'
+            };
+            
+            const chatBody = document.querySelector('.chat-body');
+            const newMessage = document.createElement('div');
+            newMessage.className = 'chat-message';
+            newMessage.textContent = responses[option] || 'Thanks for your interest!';
+            chatBody.appendChild(newMessage);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            
+            // Save chat state
+            saveChatState(option);
+            
+            // Track activity only on desktop (not mobile)
+            if (window.innerWidth > 768) {
+                const optionNames = {
+                    'news': 'News',
+                    'help': 'Help',
+                    'community': 'Community', 
+                    'technical': 'Technical'
+                };
+                trackActivity('chat_option', `Selected: ${optionNames[option] || option}`);
+            }
+        }
+
+        // Close chat when clicking outside
+        document.addEventListener('click', function(event) {
+            const chatWidget = document.querySelector('.chat-widget');
+            const chatPopup = document.getElementById('chatPopup');
+            
+            if (!chatWidget.contains(event.target) && chatPopup.classList.contains('active')) {
+                chatPopup.classList.remove('active');
+            }
+        });
+
+        // Chat state management
+        function saveChatState(option) {
+            const chatHistory = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+            const timestamp = new Date().toISOString();
+            
+            // Add new interaction
+            chatHistory.push({
+                option: option,
+                timestamp: timestamp,
+                page: window.location.pathname
+            });
+            
+            // Keep only last 10 interactions
+            if (chatHistory.length > 10) {
+                chatHistory.splice(0, chatHistory.length - 10);
+            }
+            
+            localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+        }
+
+        function loadChatState() {
+            const chatHistory = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+            const chatBody = document.querySelector('.chat-body');
+            
+            if (chatHistory.length > 0 && chatBody) {
+                // Add previous interactions to chat
+                chatHistory.forEach(interaction => {
+                    const responses = {
+                        'news': 'Here are the latest news updates! Check out the main feed for the most recent articles about Sentient ecosystem developments.',
+                        'help': 'I\'m here to help! You can browse news articles, learn about community projects, and find resources. What specific topic interests you?',
+                        'community': 'This is a community-driven project! We\'re not officially affiliated with Sentient, but we\'re passionate about sharing ecosystem updates.',
+                        'technical': 'For technical questions, I recommend checking our latest articles about AI contracts, DeFi partnerships, and development updates.'
+                    };
+                    
+                    const message = document.createElement('div');
+                    message.className = 'chat-message';
+                    message.textContent = responses[interaction.option] || 'Thanks for your interest!';
+                    chatBody.appendChild(message);
+                });
+                
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        // Recent Activity System
+        const ACTIVITY_STORAGE_KEY = 'sentient_activity_history';
+        const MAX_ACTIVITIES = 4; // Maximum 4 activities
+        const ACTIVITY_EXPIRY_HOURS = 2; // 2 hours
+
+        // Function to clean expired activities
+        function cleanExpiredActivities() {
+            const activities = JSON.parse(localStorage.getItem(ACTIVITY_STORAGE_KEY) || '[]');
+            const now = new Date();
+            const expiryTime = ACTIVITY_EXPIRY_HOURS * 60 * 60 * 1000; // 2 години в мілісекундах
+            
+            console.log('Cleaning expired activities. Current activities:', activities.length);
+            
+            const validActivities = activities.filter(activity => {
+                const activityTime = new Date(activity.timestamp);
+                const timeDifference = now - activityTime;
+                const isValid = timeDifference < expiryTime;
+                
+                if (!isValid) {
+                    console.log('Removing expired activity:', activity.description, 'Age:', Math.round(timeDifference / (60 * 1000)), 'minutes');
+                }
+                
+                return isValid;
+            });
+            
+            if (validActivities.length !== activities.length) {
+                localStorage.setItem(ACTIVITY_STORAGE_KEY, JSON.stringify(validActivities));
+                console.log(`Cleaned up ${activities.length - validActivities.length} expired activities. Remaining: ${validActivities.length}`);
+            }
+        }
+
+        // Activity tracking function
+        function trackActivity(type, description, link = null) {
+            // Don't clean expired activities every time - only when needed
+            
+            const activity = {
+                id: Date.now(),
+                type: type,
+                description: description,
+                link: link,
+                timestamp: new Date().toISOString(),
+                timeAgo: 'just now'
+            };
+
+            let activities = JSON.parse(localStorage.getItem(ACTIVITY_STORAGE_KEY) || '[]');
+            
+            // Check for very recent similar activities (within last 10 seconds) to avoid spam
+            const recentSimilar = activities.find(a => 
+                a.type === activity.type && 
+                a.link === activity.link &&
+                (Date.now() - a.id) < 10000 // 10 seconds
+            );
+            
+            if (recentSimilar) {
+                console.log('Found very recent similar activity, skipping:', activity.description);
+                return; // Don't add this activity
+            }
+            
+            console.log('Adding new activity:', activity.description);
+            
+            activities.unshift(activity);
+            
+            // Keep only the most recent activities
+            activities = activities.slice(0, MAX_ACTIVITIES);
+            
+            localStorage.setItem(ACTIVITY_STORAGE_KEY, JSON.stringify(activities));
+            console.log('New activity added:', description, 'Total activities:', activities.length);
+        }
+
+        // Update activity display
+        function updateActivityDisplay() {
+            const container = document.getElementById('activityContainer');
+            if (!container) {
+                console.log('No activity container found');
+                return;
+            }
+
+            let activities = [];
+            try {
+                activities = JSON.parse(localStorage.getItem(ACTIVITY_STORAGE_KEY) || '[]');
+            } catch (error) {
+                console.error('Error parsing activities from localStorage:', error);
+                activities = [];
+            }
+            
+            // Filter out theme_change and chat activities, keep article views and page views from articles
+            const filteredActivities = activities.filter(activity => 
+                (activity.type === 'article_view' || 
+                (activity.type === 'page_view' && activity.link && activity.link.includes('.html'))) &&
+                activity.type !== 'chat_interaction' && 
+                activity.type !== 'chat_option'
+            );
+            
+            console.log('Updating activity display, total activities:', activities.length, 'filtered:', filteredActivities.length);
+            
+            if (filteredActivities.length === 0) {
+                container.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--secondary-text);">
+                        <span>📝</span>
+                        <span>No articles read yet</span>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredActivities.map(activity => {
+                const timeAgo = getTimeAgo(new Date(activity.timestamp));
+                const icon = getActivityIcon(activity.type);
+                
+                return `
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer;" 
+                         onclick="handleActivityClick('${activity.link}')" 
+                         title="${activity.description}">
+                        <span>${icon}</span>
+                        <span style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${activity.description}</span>
+                        <span style="margin-left: auto; font-size: 11px; color: var(--accent-color);">${timeAgo}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Get activity icon based on type
+        function getActivityIcon(type) {
+            const icons = {
+                'page_view': '📰',
+                'article_view': '📰',
+                'chat_interaction': '💬',
+                'theme_change': '🎨',
+                'navigation': '🔍',
+                'search': '🔎',
+                'download': '⬇️',
+                'share': '📤',
+                'bookmark': '🔖',
+                'default': '📝'
+            };
+            return icons[type] || icons.default;
+        }
+
+        // Calculate time ago
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+
+            if (diffMins < 1) return 'just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffHours < 2) return `${diffHours}h ago`;
+            if (diffDays < 7) return `${diffDays}d ago`;
+            return 'long ago';
+        }
+
+        // Handle activity click
+        function handleActivityClick(link) {
+            if (link && link !== 'null') {
+                window.location.href = link;
+            }
+        }
+
+        // Automatic cleanup scheduler
+        function startActivityCleanupScheduler() {
+            // Clean activities every 4 hours (much less frequent)
+            setInterval(() => cleanExpiredActivities(), 4 * 60 * 60 * 1000);
+            
+            // Only clean when window gets focus, but less aggressively
+            window.addEventListener('focus', () => {
+                // Only clean if it's been more than 30 minutes since last clean
+                const lastClean = localStorage.getItem('last_activity_clean');
+                const now = Date.now();
+                if (!lastClean || (now - parseInt(lastClean)) > 30 * 60 * 1000) {
+                    cleanExpiredActivities();
+                    localStorage.setItem('last_activity_clean', now.toString());
+                }
+                setTimeout(() => {
+                    updateActivityDisplay();
+                    console.log('Activity display refreshed on focus');
+                }, 50);
+            });
+        }
+
+        // Load saved chat state on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved theme and initialize everything on page load
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.querySelector('.theme-icon');
+            const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+            const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeIcon.textContent = '☀️';
+                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '☀️';
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+            } else {
+                themeIcon.textContent = '🌙';
+                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '🌙';
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+            }
+            
+            // Initialize activity system
+            cleanExpiredActivities();
+            startActivityCleanupScheduler();
+            updateActivityDisplay();
+            
+            // Track page view immediately
+            trackActivity('page_view', 'Viewed "Get Ready for a Great Summer with Sentient!" article', 'dobby_summer_contest.html');
+
+            // Force refresh after a short delay to ensure synchronization
+            setTimeout(() => {
+                updateActivityDisplay();
+                console.log('Activity display refreshed after page load');
+            }, 100);
+
+            // Load saved chat state with delay to ensure DOM is ready
+            setTimeout(() => {
+                loadChatState();
+            }, 100);
+        });
+
+
+    </script>
+
+
+</body>
+</html>

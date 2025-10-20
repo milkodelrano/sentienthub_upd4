@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>ROMA: The Backbone for Open-Source Meta-Agents - Sentient Hub</title>
+    <link rel="icon" type="image/svg+xml" href="images/png2.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="images/png2.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        :root {
+            --primary-bg: #f8fafc;
+            --secondary-bg: rgba(255, 255, 255, 0.7);
+            --accent-bg: rgba(255, 255, 255, 0.5);
+            --primary-text: #1e293b;
+            --secondary-text: #475569;
+            --accent-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Dark Theme */
+        body.dark-theme {
+            --primary-bg: #0f1419;
+            --secondary-bg: rgba(26, 26, 26, 0.8);
+            --accent-bg: rgba(40, 40, 40, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --border-color: rgba(255, 255, 255, 0.1);
+            background: #0f1419 !important;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+            color: var(--primary-text);
+            line-height: 1.6;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body.dark-theme {
+            background: #0f1419 !important;
+        }
+        
+        /* Duplicate removed - using the one above */
+
+        /* Dark theme header styles */
+        body.dark-theme .header {
+            background: rgba(15, 15, 15, 0.95) !important;
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+        }
+
+        body.dark-theme .nav-item a {
+            color: #d1d5db !important;
+        }
+
+        body.dark-theme .nav-item a:hover,
+        body.dark-theme .nav-item a.active {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .brand-name {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .brand-subtitle {
+            color: #cbd5e1 !important;
+        }
+
+        body.dark-theme .theme-toggle {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .theme-toggle:hover {
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Dark theme logo styles */
+        body.dark-theme .logo {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        body.dark-theme .logo:hover {
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-theme .logo svg {
+            filter: drop-shadow(0 0 8px rgba(148, 163, 184, 0.4));
+        }
+
+        body.dark-theme .logo:hover svg {
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+        }
+
+        body.dark-theme .logo svg path {
+            fill: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .logo:hover svg path {
+            fill: rgba(255, 255, 255, 1);
+        }
+
+
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse 60% 50% at 20% 30%, rgba(168, 85, 247, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse 80% 60% at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 80% at 40% 80%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 
+                0 4px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover svg {
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+            transform: scale(1.05);
+        }
+
+        .logo svg path {
+            fill: rgba(30, 41, 59, 0.8);
+            transition: fill 0.3s ease;
+        }
+
+        .logo:hover svg path {
+            fill: rgba(30, 41, 59, 1);
+        }
+
+        .logo:hover svg path {
+            fill: rgba(30, 41, 59, 1);
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-text);
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--secondary-text);
+            font-weight: 500;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .theme-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover .theme-icon {
+            transform: rotate(20deg);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-item a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-item a:hover,
+        .nav-item a.active {
+            color: var(--primary-text);
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-item a.active::after,
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        .connect-btn {
+            background-color: #b0b0b0;
+            color: var(--primary-text);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .connect-btn:hover {
+            background-color: #9a9a9a;
+        }
+
+        /* Back Button */
+        .back-btn {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 30px 0 20px 0;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #ffffff;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 0 40px 0;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--secondary-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%),
+                linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%);
+            background-size: 20px 20px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--primary-text);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-title::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(30, 41, 59, 0.6) 50%, 
+                transparent 100%);
+            animation: subtle-line-glow 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes subtle-line-glow {
+            0%, 100% {
+                opacity: 0.4;
+                width: 60px;
+            }
+            50% {
+                opacity: 0.8;
+                width: 80px;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--secondary-text);
+            letter-spacing: 2px;
+        }
+
+        /* Hero Sentient Badge */
+        .hero-sentient-badge {
+            width: 900px;
+            height: 400px;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+            gap: 6px;
+            margin: 0 auto;
+        }
+
+        .hero-sentient-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.05) 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.05) 75%,
+                rgba(255, 255, 255, 0.15) 100%);
+            border-radius: inherit;
+        }
+
+        .hero-relay-text-top, .hero-relay-text-bottom {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+
+        .hero-sentient-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-sentient-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .hero-sentient-badge:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* Article Header */
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .article-badge {
+            background-color: #b0b0b0;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .article-date {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .article-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-text);
+            margin-bottom: 30px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-text);
+            margin-bottom: 20px;
+        }
+
+        .section-text {
+            color: var(--secondary-text);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .highlight-text {
+            color: var(--primary-text);
+            font-weight: 600;
+        }
+
+        .cta-section {
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .cta-text {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .cta-link {
+            color: #b0b0b0;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .cta-link:hover {
+            color: #ffffff;
+        }
+
+
+
+
+
+        /* Dark Theme */
+        body.dark-theme {
+            --primary-bg: #0f1419;
+            --secondary-bg: rgba(26, 26, 26, 0.8);
+            --accent-bg: rgba(40, 40, 40, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme {
+            background: #0f1419 !important;
+        }
+
+        /* Dark theme hero SVG optimizations */
+        body.dark-theme .hero-svg-container {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+        }
+
+        /* Duplicate removed - using the one above */
+
+        html.dark-theme .hero-title,
+        .dark-theme .hero-title {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #e2e8f0 50%, #cbd5e1 75%, #ffffff 100%);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: enhanced-gradient-flow 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            letter-spacing: -0.02em;
+        }
+
+        html.dark-theme .hero-title,
+        .dark-theme .hero-title {
+            color: var(--text-primary);
+        }
+
+        html.dark-theme .hero-title::before,
+        .dark-theme .hero-title::before {
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.7) 50%, 
+                transparent 100%);
+        }
+
+        html.dark-theme .hero-subtitle,
+        .dark-theme .hero-subtitle {
+            color: var(--text-secondary);
+        }
+
+        html.dark-theme .theme-toggle,
+        .dark-theme .theme-toggle {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        html.dark-theme .theme-toggle:hover,
+        .dark-theme .theme-toggle:hover {
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        html.dark-theme .logo,
+        .dark-theme .logo {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        html.dark-theme .logo:hover,
+        .dark-theme .logo:hover {
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.08);
+        }
+
+        html.dark-theme .logo svg,
+        .dark-theme .logo svg {
+            filter: drop-shadow(0 0 8px rgba(148, 163, 184, 0.4));
+        }
+
+        html.dark-theme .logo:hover svg,
+        .dark-theme .logo:hover svg {
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+        }
+
+        html.dark-theme .logo svg path,
+        .dark-theme .logo svg path {
+            fill: rgba(255, 255, 255, 0.9);
+        }
+
+        html.dark-theme .logo:hover svg path,
+        .dark-theme .logo:hover svg path {
+            fill: rgba(255, 255, 255, 1);
+        }
+
+        /* Soon Badge Styles */
+        .soon-badge {
+            color: #ffd700;
+            font-size: 12px;
+            font-weight: 600;
+            animation: glow-pulse 2s ease-in-out infinite;
+            /* iOS-optimized glow effect */
+            filter: drop-shadow(0 0 8px #ffd700);
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 5px #ffd700) drop-shadow(0 0 10px #ffd700);
+                opacity: 0.8;
+            }
+            50% {
+                filter: drop-shadow(0 0 12px #ffd700) drop-shadow(0 0 20px #ffd700);
+                opacity: 1;
+            }
+        }
+
+        /* iOS-specific optimizations for soon-badge */
+        @supports (-webkit-touch-callout: none) {
+            .soon-badge {
+                filter: drop-shadow(0 0 6px #ffd700);
+                animation: glow-pulse-ios 2s ease-in-out infinite;
+            }
+
+            @keyframes glow-pulse-ios {
+                0%, 100% {
+                    filter: drop-shadow(0 0 4px #ffd700);
+                    opacity: 0.9;
+                }
+                50% {
+                    filter: drop-shadow(0 0 8px #ffd700);
+                    opacity: 1;
+                }
+            }
+        }
+
+        /* Community Badge */
+        .community-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .community-badge:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-1px);
+        }
+
+        html.dark-theme .community-badge,
+        .dark-theme .community-badge {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-secondary);
+        }
+
+        html.dark-theme .community-badge:hover,
+        .dark-theme .community-badge:hover {
+            background: rgba(40, 40, 40, 0.8);
+        }
+
+
+
+
+
+
+
+        /* Hero SVG Container and Image - Optimized for Apple devices */
+        .hero-svg-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            margin: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            /* Apple device optimizations */
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-perspective: 1000px;
+            perspective: 1000px;
+            will-change: auto;
+            contain: layout style paint;
+            isolation: isolate;
+        }
+
+        .hero-svg-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Apple device optimizations */
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-perspective: 1000px;
+            perspective: 1000px;
+            will-change: transform;
+            contain: layout style paint;
+            isolation: isolate;
+            /* Image rendering optimizations */
+            -webkit-image-rendering: -webkit-optimize-contrast;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* iOS specific styles - square images without border-radius */
+        @supports (-webkit-touch-callout: none) {
+            .hero-svg-container {
+                border-radius: 0 !important;
+            }
+            
+            .hero-svg-image {
+                border-radius: 0 !important;
+            }
+        }
+
+        .hero-svg-image:hover {
+            transform: scale(1.02) translateZ(0);
+            -webkit-transform: scale(1.02) translateZ(0);
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35));
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 95%;
+                padding: 0 15px;
+            }
+            
+            .hero-svg-image {
+                width: 100%;
+                max-width: 600px;
+                height: auto;
+                /* Mobile Apple device optimizations */
+                -webkit-transform: translateZ(0);
+                transform: translateZ(0);
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+                will-change: transform;
+                contain: layout style paint;
+                isolation: isolate;
+                -webkit-image-rendering: -webkit-optimize-contrast;
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+
+            /* iOS specific mobile styles - square images */
+            @supports (-webkit-touch-callout: none) {
+                .hero-svg-container {
+                    border-radius: 0 !important;
+                }
+                
+                .hero-svg-image {
+                    border-radius: 0 !important;
+                }
+            }
+            
+            .agent-grid, .data-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chat-widget {
+                bottom: 30px;
+                right: 30px;
+            }
+            
+            .chat-toggle {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 40px);
+                max-width: 320px;
+                height: 450px;
+                right: 10px;
+                bottom: 70px;
+                left: auto;
+            }
+            
+            .chat-header {
+                padding: 15px;
+            }
+            
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .chat-info h3 {
+                font-size: 14px;
+            }
+            
+            .chat-status {
+                font-size: 11px;
+            }
+            
+            .chat-body {
+                padding: 15px;
+                height: 250px;
+            }
+            
+            .chat-message {
+                padding: 10px 12px;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+            
+            .chat-actions {
+                padding: 15px;
+                gap: 8px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+            
+            .chat-btn {
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 8px;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                min-height: 36px;
+                transition: all 0.2s ease;
+            }
+            
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Dark theme mobile chat styles */
+            .dark-theme .chat-popup {
+                background: rgba(26, 26, 26, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .dark-theme .chat-message {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            
+            .dark-theme .chat-btn {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: var(--secondary-text);
+            }
+            
+            .dark-theme .chat-btn:hover {
+                background: rgba(255, 255, 255, 0.15);
+                border-color: rgba(255, 255, 255, 0.3);
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+            
+            .nav-container {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-item a {
+                font-size: 14px;
+                padding: 6px 12px;
+            }
+
+            .hero-section {
+                padding: 20px 15px;
+                margin-bottom: 10px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+                margin-bottom: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 24px;
+            }
+
+            .hero-sentient-badge {
+                width: 100%;
+                max-width: 600px;
+                height: 280px;
+                border-radius: 24px;
+                margin: 15px auto;
+            }
+
+            .hero-relay-text-top, .hero-relay-text-bottom {
+                font-size: 36px;
+                letter-spacing: 2.5px;
+            }
+
+            .hero-svg-image {
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+                margin: 0 auto;
+            }
+
+            .article-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .article-title {
+                font-size: 28px;
+                margin-bottom: 20px;
+                text-align: left;
+            }
+
+            .article-title::after {
+                left: 0;
+                transform: none;
+            }
+
+            .section-title {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            .section-text {
+                font-size: 15px;
+                line-height: 1.6;
+                text-align: left;
+            }
+
+            .content-section {
+                padding: 20px;
+                margin-bottom: 30px;
+            }
+
+            .agent-grid, .data-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .agent-card, .data-card {
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+            .agent-name, .data-partners {
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+
+            .agent-description, .data-description {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+
+        }
+
+        @media (max-width: 480px) {
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 30px);
+                max-width: 280px;
+                height: 400px;
+                right: 8px;
+                bottom: 60px;
+                left: auto;
+            }
+            
+            .chat-header {
+                padding: 12px;
+            }
+            
+            .chat-avatar {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .chat-info h3 {
+                font-size: 13px;
+            }
+            
+            .chat-status {
+                font-size: 10px;
+            }
+            
+            .chat-body {
+                padding: 12px;
+                height: 220px;
+            }
+            
+            .chat-message {
+                padding: 8px 10px;
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+            
+            .chat-actions {
+                padding: 12px;
+                gap: 6px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+            
+            .chat-btn {
+                padding: 6px 10px;
+                font-size: 10px;
+                border-radius: 6px;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                min-height: 32px;
+                transition: all 0.2s ease;
+            }
+            
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Dark theme small mobile chat styles */
+            .dark-theme .chat-popup {
+                background: rgba(26, 26, 26, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .dark-theme .chat-message {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            
+            .dark-theme .chat-btn {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: var(--secondary-text);
+            }
+            
+            .dark-theme .chat-btn:hover {
+                background: rgba(255, 255, 255, 0.15);
+                border-color: rgba(255, 255, 255, 0.3);
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+            
+            .recent-activity-widget {
+                padding: 12px;
+                margin: 15px 0;
+            }
+            
+            .recent-activity-widget h3 {
+                font-size: 15px;
+                margin-bottom: 10px;
+            }
+            
+            #activityContainer {
+                font-size: 11px !important;
+            }
+            
+            #activityContainer > div {
+                font-size: 11px !important;
+                margin-bottom: 5px !important;
+            }
+
+            .nav-container {
+                padding: 10px 15px;
+            }
+
+            .logo {
+                width: 35px;
+                height: 35px;
+            }
+
+            .logo svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .brand-subtitle {
+                font-size: 11px;
+            }
+
+            .nav-menu {
+                gap: 10px;
+            }
+
+            .nav-item a {
+                font-size: 13px;
+                padding: 5px 8px;
+            }
+
+            .theme-toggle {
+                width: 35px;
+                height: 35px;
+            }
+
+            .theme-icon {
+                font-size: 16px;
+            }
+
+            .hero-section {
+                padding: 15px 10px;
+                border-radius: 15px;
+                margin-bottom: 8px;
+            }
+
+            .hero-title {
+                font-size: 28px;
+                margin-bottom: 8px;
+            }
+
+            .hero-subtitle {
+                font-size: 20px;
+            }
+
+            .hero-svg-image {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                /* Small mobile Apple device optimizations */
+                -webkit-transform: translateZ(0);
+                transform: translateZ(0);
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+                will-change: transform;
+                contain: layout style paint;
+                isolation: isolate;
+                -webkit-image-rendering: -webkit-optimize-contrast;
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+
+            .hero-sentient-badge {
+                width: 100%;
+                max-width: 350px;
+                height: 200px;
+                border-radius: 20px;
+                margin: 10px auto;
+            }
+
+            .hero-relay-text-top, .hero-relay-text-bottom {
+                font-size: 24px;
+                letter-spacing: 2px;
+            }
+
+            .hero-svg-container {
+                padding: 15px;
+                margin: 15px 0 25px 0;
+                /* Mobile Apple device optimizations */
+                -webkit-transform: translateZ(0);
+                transform: translateZ(0);
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+                will-change: auto;
+                contain: layout style paint;
+                isolation: isolate;
+            }
+
+            /* iOS specific 768px mobile styles - square images */
+            @supports (-webkit-touch-callout: none) {
+                .hero-svg-container {
+                    border-radius: 0 !important;
+                }
+                
+                .hero-svg-image {
+                    border-radius: 0 !important;
+                }
+            }
+
+            .article-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding: 15px;
+            }
+
+            .article-badge {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .article-date {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .article-title {
+                font-size: 24px;
+                margin-bottom: 15px;
+                text-align: left;
+            }
+
+            .section-title {
+                font-size: 20px;
+                margin-bottom: 12px;
+            }
+
+            .section-text {
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 15px;
+                text-align: left;
+            }
+
+            .content-section {
+                margin-bottom: 25px;
+                padding: 15px;
+            }
+
+            .agent-card, .data-card {
+                padding: 12px;
+                border-radius: 8px;
+            }
+
+            .agent-name, .data-partners {
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+
+            .agent-description, .data-description {
+                font-size: 12px;
+                line-height: 1.4;
+            }
+
+            .back-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+                margin: 15px 0 25px 0;
+            }
+
+
+
+
+        }
+
+        @media (max-width: 360px) {
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 30px);
+                max-width: 280px;
+                height: 400px;
+                right: 8px;
+                bottom: 60px;
+                left: auto;
+            }
+            
+            .container {
+                padding: 0 8px;
+            }
+
+            .nav-container {
+                padding: 8px 12px;
+            }
+
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-svg-container {
+                padding: 12px;
+                margin: 12px 0 20px 0;
+                /* Small mobile Apple device optimizations */
+                -webkit-transform: translateZ(0);
+                transform: translateZ(0);
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+                will-change: auto;
+                contain: layout style paint;
+                isolation: isolate;
+            }
+
+            /* iOS specific 360px mobile styles - square images */
+            @supports (-webkit-touch-callout: none) {
+                .hero-svg-container {
+                    border-radius: 0 !important;
+                }
+                
+                .hero-svg-image {
+                    border-radius: 0 !important;
+                }
+            }
+
+            .article-header {
+                padding: 12px;
+            }
+
+            .article-title {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .section-text {
+                font-size: 13px;
+            }
+
+            .content-section {
+                padding: 12px;
+                margin-bottom: 20px;
+            }
+
+            .agent-card, .data-card {
+                padding: 10px;
+            }
+
+            .back-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            
+            .chat-btn {
+                padding: 5px 8px;
+                font-size: 9px;
+                border-radius: 5px;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 2px;
+                min-height: 28px;
+                transition: all 0.2s ease;
+            }
+            
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+            
+            .chat-actions {
+                padding: 8px;
+                gap: 4px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+            
+            /* Dark theme small mobile chat styles */
+            .dark-theme .chat-popup {
+                background: rgba(26, 26, 26, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .dark-theme .chat-message {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            
+            .dark-theme .chat-btn {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: var(--secondary-text);
+            }
+            
+            .dark-theme .chat-btn:hover {
+                background: rgba(255, 255, 255, 0.15);
+                border-color: rgba(255, 255, 255, 0.3);
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+
+
+        /* Agent and Data Grid Styles */
+        .agent-grid, .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .agent-card, .data-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .agent-card:hover, .data-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .agent-name, .data-partners {
+            font-weight: 600;
+            color: var(--primary-text);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .agent-description, .data-description {
+            color: var(--secondary-text);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Hero SVG Image */
+        .hero-svg-container {
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            /* Стабільність для світлої теми */
+            will-change: auto;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            isolation: isolate;
+            contain: layout style paint;
+            backdrop-filter: none;
+        }
+
+        body.dark-theme .hero-svg-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Dark theme image styles - same as scaling_open_source_intelligence.html */
+
+        .hero-svg-image {
+            width: 900px;
+            height: 900px;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35));
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease;
+            /* Стабільність для світлої теми */
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            contain: layout style paint;
+            isolation: isolate;
+        }
+
+        /* Light theme styles - same as scaling_open_source_intelligence.html */
+
+        /* Dark theme adjustments */
+        body.dark-theme .agent-card,
+        body.dark-theme .data-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark-theme .agent-name,
+        body.dark-theme .data-partners {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .agent-description,
+        body.dark-theme .data-description {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+
+
+        /* Dark theme styles */
+        .dark-theme {
+            --primary-bg: #000000;
+            --secondary-bg: #0f0f0f;
+            --accent-bg: #1a1a1a;
+            --primary-text: #ffffff;
+            --secondary-text: #d1d5db;
+            --accent-color: #9ca3af;
+        }
+
+        /* Remove conflicting black background and gradient hiding rules */
+
+        body.dark-theme .header {
+            background: rgba(15, 15, 15, 0.95) !important;
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+        }
+
+        body.dark-theme .nav-item a {
+            color: #d1d5db !important;
+        }
+
+        body.dark-theme .nav-item a:hover,
+        body.dark-theme .nav-item a.active {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .brand-name {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .brand-subtitle {
+            color: #cbd5e1 !important;
+        }
+
+        body.dark-theme .theme-toggle {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 
+                0 1px 4px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-theme .theme-toggle:hover {
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 2px 6px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        body.dark-theme .logo {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.15),
+                0 0 4px rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(6px);
+        }
+
+        body.dark-theme .logo:hover {
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 
+                0 1px 4px rgba(0, 0, 0, 0.25),
+                0 0 6px rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-theme .logo svg {
+            filter: drop-shadow(0 0 8px rgba(148, 163, 184, 0.4));
+        }
+
+        body.dark-theme .logo:hover svg {
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+        }
+
+        body.dark-theme .logo svg path {
+            fill: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .logo:hover svg path {
+            fill: rgba(255, 255, 255, 1);
+        }
+
+        /* Dark theme for navigation */
+        body.dark-theme .nav-item a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-theme .nav-item a:hover,
+        body.dark-theme .nav-item a.active {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .nav-item a::after {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        body.dark-theme .brand-name {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .brand-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Soon Badge Styles */
+        .soon-badge {
+            color: #ffd700;
+            font-size: 12px;
+            font-weight: 600;
+            animation: glow-pulse 2s ease-in-out infinite;
+            /* iOS-optimized glow effect */
+            filter: drop-shadow(0 0 8px #ffd700);
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 5px #ffd700) drop-shadow(0 0 10px #ffd700);
+                opacity: 0.8;
+            }
+            50% {
+                filter: drop-shadow(0 0 12px #ffd700) drop-shadow(0 0 20px #ffd700);
+                opacity: 1;
+            }
+        }
+
+        /* iOS-specific optimizations for soon-badge */
+        @supports (-webkit-touch-callout: none) {
+            .soon-badge {
+                filter: drop-shadow(0 0 6px #ffd700);
+                animation: glow-pulse-ios 2s ease-in-out infinite;
+            }
+
+            @keyframes glow-pulse-ios {
+                0%, 100% {
+                    filter: drop-shadow(0 0 4px #ffd700);
+                    opacity: 0.9;
+                }
+                50% {
+                    filter: drop-shadow(0 0 8px #ffd700);
+                    opacity: 1;
+                }
+            }
+        }
+
+
+
+        /* Math Problem Styles */
+        .math-problem {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 30px 0;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .math-problem::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .math-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary-text);
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .math-equation {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--secondary-text);
+            font-weight: 500;
+        }
+
+        .math-line {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            height: 1px;
+            margin: 12px 0;
+            position: relative;
+        }
+
+        .math-line::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            color: var(--success-color);
+        }
+
+        .chat-body {
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+
+
+
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            left: -280px;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2000;
+            transition: left 0.3s ease;
+            box-shadow: 
+                4px 0 32px rgba(0, 0, 0, 0.1),
+                inset -1px 0 0 rgba(255, 255, 255, 0.5);
+            overflow-y: auto;
+        }
+
+        .sidebar-nav.active {
+            left: 0;
+        }
+
+        .sidebar-nav-header {
+            padding: 30px 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .sidebar-nav-menu {
+            padding: 20px 0 80px 0;
+            list-style: none;
+        }
+
+        .sidebar-nav-item {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav-item a:hover,
+        .sidebar-nav-item a.active {
+            color: var(--primary-text);
+            background: rgba(255, 255, 255, 0.3);
+            border-left-color: var(--accent-color);
+        }
+
+        .sidebar-nav-item a::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sidebar-nav-item:nth-child(1) a::before {
+            content: '📰';
+        }
+
+        .sidebar-nav-item:nth-child(2) a::before {
+            content: '👥';
+        }
+
+        .sidebar-nav-item:nth-child(3) a::before {
+            content: '📅';
+        }
+
+        /* Sidebar Theme Toggle */
+        .sidebar-theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 0 25px;
+        }
+
+        .sidebar-theme-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--secondary-text);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-theme-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--primary-text);
+            transform: translateY(-1px);
+        }
+
+        .sidebar-theme-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-theme-btn:hover .sidebar-theme-icon {
+            transform: rotate(20deg);
+        }
+
+        .sidebar-theme-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Dark theme sidebar styles */
+        body.dark-theme .sidebar-nav {
+            background: rgba(15, 15, 15, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        body.dark-theme .sidebar-nav-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .sidebar-nav-item a:hover,
+        body.dark-theme .sidebar-nav-item a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .sidebar-theme-btn {
+            background: rgba(15, 15, 15, 0.8) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: var(--secondary-text) !important;
+        }
+
+        body.dark-theme .sidebar-theme-btn:hover {
+            background: rgba(30, 30, 30, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+            color: var(--primary-text) !important;
+        }
+
+        .dark-theme .sidebar-nav-close {
+            background: rgba(30, 30, 30, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .dark-theme .sidebar-nav-close:hover {
+            background: rgba(40, 40, 40, 0.95) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* Mobile Navigation Toggle */
+        .mobile-nav-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hide mobile nav toggle on desktop */
+        @media (min-width: 769px) {
+            .mobile-nav-toggle {
+                display: none !important;
+            }
+        }
+
+        .mobile-nav-icon {
+            font-size: 20px;
+            color: var(--primary-text);
+        }
+
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            .mobile-nav-toggle {
+                display: flex;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .nav-container {
+                padding: 12px 16px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 12px;
+                min-height: 60px;
+                position: relative;
+            }
+            
+            .brand-section {
+                margin-left: 0;
+                flex: 0 1 auto;
+            }
+            
+            .brand-name {
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: -0.01em;
+            }
+            
+            .brand-subtitle {
+                font-size: 11px;
+                font-weight: 400;
+                opacity: 0.7;
+                margin-top: 1px;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+            
+            .logo svg {
+                width: 26px;
+                height: 26px;
+            }
+            
+            .mobile-nav-toggle, .theme-toggle {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                transition: all 0.2s ease;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: absolute;
+            }
+            
+            .mobile-nav-toggle {
+                left: 16px;
+            }
+            
+            .theme-toggle {
+                right: 16px;
+            }
+            
+            .dark-theme .mobile-nav-toggle, .dark-theme .theme-toggle {
+                background: rgba(30, 30, 30, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            }
+            
+            .mobile-nav-toggle:hover, .theme-toggle:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                background: rgba(255, 255, 255, 0.95);
+            }
+            
+            .dark-theme .mobile-nav-toggle:hover, .dark-theme .theme-toggle:hover {
+                background: rgba(40, 40, 40, 0.95);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+            
+            .mobile-nav-icon, .theme-icon {
+                font-size: 18px;
+                line-height: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 30px);
+                max-width: 300px;
+                height: 400px;
+                right: 5px;
+                bottom: 60px;
+                left: auto;
+            }
+            
+            .chat-header {
+                padding: 12px;
+            }
+            
+            .chat-avatar {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .chat-info h3 {
+                font-size: 13px;
+            }
+            
+            .chat-status {
+                font-size: 10px;
+            }
+            
+            .chat-body {
+                padding: 12px;
+                height: 200px;
+            }
+            
+            .chat-message {
+                padding: 8px 10px;
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+            
+            .chat-actions {
+                padding: 12px;
+                gap: 6px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+            
+            .chat-btn {
+                padding: 6px 10px;
+                font-size: 10px;
+                border-radius: 6px;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                min-height: 32px;
+                transition: all 0.2s ease;
+            }
+            
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Dark theme small mobile chat styles */
+            .dark-theme .chat-popup {
+                background: rgba(26, 26, 26, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .dark-theme .chat-message {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            
+            .dark-theme .chat-btn {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: var(--secondary-text);
+            }
+            
+            .dark-theme .chat-btn:hover {
+                background: rgba(255, 255, 255, 0.15);
+                border-color: rgba(255, 255, 255, 0.3);
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            }
+            
+            .nav-container {
+                padding: 10px 14px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                min-height: 56px;
+                position: relative;
+            }
+            
+            .brand-name {
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: -0.01em;
+            }
+            
+            .brand-subtitle {
+                font-size: 10px;
+                font-weight: 400;
+                opacity: 0.7;
+                margin-top: 1px;
+            }
+            
+            .logo {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                flex-shrink: 0;
+            }
+            
+            .logo svg {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .mobile-nav-toggle, .theme-toggle {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: absolute;
+            }
+            
+            .mobile-nav-toggle {
+                left: 14px;
+            }
+            
+            .theme-toggle {
+                right: 14px;
+            }
+            
+            .dark-theme .mobile-nav-toggle, .dark-theme .theme-toggle {
+                background: rgba(30, 30, 30, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            }
+            
+            .mobile-nav-toggle:hover, .theme-toggle:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                background: rgba(255, 255, 255, 0.95);
+            }
+            
+            .dark-theme .mobile-nav-toggle:hover, .dark-theme .theme-toggle:hover {
+                background: rgba(40, 40, 40, 0.95);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            }
+            
+            .mobile-nav-icon, .theme-icon {
+                font-size: 16px;
+                line-height: 1;
+            }
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(156, 163, 175, 0.3), 0 0 15px rgba(156, 163, 175, 0.2);
+            backdrop-filter: blur(10px);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.4),
+                1px -1px 0 rgba(108, 117, 125, 0.4),
+                -1px 1px 0 rgba(108, 117, 125, 0.4),
+                1px 1px 0 rgba(108, 117, 125, 0.4),
+                0 0 8px rgba(156, 163, 175, 0.6);
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(156, 163, 175, 0.4), 0 0 25px rgba(156, 163, 175, 0.3);
+            background: linear-gradient(135deg, #ffffff, #f1f3f4);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.6),
+                1px -1px 0 rgba(108, 117, 125, 0.6),
+                -1px 1px 0 rgba(108, 117, 125, 0.6),
+                1px 1px 0 rgba(108, 117, 125, 0.6),
+                0 0 12px rgba(156, 163, 175, 0.8);
+        }
+
+        .chat-popup {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: var(--secondary-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .chat-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .chat-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            color: var(--success-color);
+        }
+
+        .chat-body {
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chat-actions {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chat-btn {
+            background: rgba(139, 157, 195, 0.1);
+            color: var(--accent-color);
+            border: 1px solid rgba(139, 157, 195, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:hover {
+            background: rgba(139, 157, 195, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        /* Dark theme for chat */
+        body.dark-theme .chat-toggle {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            color: #9ca3af;
+            box-shadow: 0 4px 20px rgba(156, 163, 175, 0.3), 0 0 15px rgba(156, 163, 175, 0.2);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.4),
+                1px -1px 0 rgba(108, 117, 125, 0.4),
+                -1px 1px 0 rgba(108, 117, 125, 0.4),
+                1px 1px 0 rgba(108, 117, 125, 0.4),
+                0 0 8px rgba(156, 163, 175, 0.6);
+        }
+
+        body.dark-theme .chat-toggle:hover {
+            background: linear-gradient(135deg, #ffffff, #f1f3f4);
+            box-shadow: 0 8px 30px rgba(156, 163, 175, 0.4), 0 0 25px rgba(156, 163, 175, 0.3);
+            text-shadow: 
+                -1px -1px 0 rgba(108, 117, 125, 0.6),
+                1px -1px 0 rgba(108, 117, 125, 0.6),
+                -1px 1px 0 rgba(108, 117, 125, 0.6),
+                1px 1px 0 rgba(108, 117, 125, 0.6),
+                0 0 12px rgba(156, 163, 175, 0.8);
+        }
+
+        body.dark-theme .chat-popup {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .chat-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .chat-avatar {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark-theme .chat-info h3 {
+            color: #f1f5f9;
+        }
+
+        body.dark-theme .chat-status {
+            color: #10b981;
+        }
+
+        body.dark-theme .chat-message {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        body.dark-theme .chat-actions {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .chat-btn {
+            background: rgba(139, 157, 195, 0.1);
+            color: #cbd5e1;
+            border: 1px solid rgba(139, 157, 195, 0.2);
+        }
+
+        body.dark-theme .chat-btn:hover {
+            background: rgba(139, 157, 195, 0.2);
+            border-color: #cbd5e1;
+        }
+
+        /* Mobile responsive chat */
+        @media (max-width: 768px) {
+            .chat-widget {
+                bottom: 30px;
+                right: 30px;
+            }
+
+            .chat-toggle {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .chat-popup {
+                width: calc(100vw - 40px);
+                max-width: 320px;
+                height: 450px;
+                bottom: 70px;
+                right: 10px;
+                left: auto;
+            }
+
+            .chat-header {
+                padding: 12px;
+            }
+
+            .chat-avatar {
+                width: 35px;
+                height: 35px;
+            }
+
+            .chat-info h3 {
+                font-size: 13px;
+            }
+
+            .chat-status {
+                font-size: 10px;
+            }
+
+            .chat-body {
+                padding: 12px;
+                height: 220px;
+            }
+
+            .chat-message {
+                padding: 8px 10px;
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+
+            .chat-actions {
+                padding: 12px;
+                gap: 6px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+
+            .chat-btn {
+                padding: 6px 10px;
+                font-size: 10px;
+                border-radius: 6px;
+                text-align: center;
+                white-space: nowrap;
+            }
+
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .chat-popup {
+                width: calc(100vw - 30px);
+                max-width: 280px;
+                height: 400px;
+                right: 8px;
+                bottom: 60px;
+                left: auto;
+            }
+            
+            .chat-header {
+                padding: 12px;
+            }
+            
+            .chat-avatar {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .chat-info h3 {
+                font-size: 13px;
+            }
+            
+            .chat-status {
+                font-size: 10px;
+            }
+            
+            .chat-body {
+                padding: 12px;
+                height: 220px;
+            }
+            
+            .chat-message {
+                padding: 8px 10px;
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+            
+            .chat-actions {
+                padding: 12px;
+                gap: 6px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+            
+            .chat-btn {
+                padding: 6px 10px;
+                font-size: 10px;
+                border-radius: 6px;
+                text-align: center;
+                white-space: nowrap;
+            }
+            
+            .chat-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        .new-badge {
+            color: #3b82f6;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 2px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-left: 6px;
+            animation: new-pulse 3s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes new-pulse {
+            0%, 100% {
+                background: rgba(59, 130, 246, 0.1);
+                border-color: rgba(59, 130, 246, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                background: rgba(59, 130, 246, 0.2);
+                border-color: rgba(59, 130, 246, 0.5);
+                transform: scale(1.05);
+            }
+        }
+
+        body.dark-theme .new-badge {
+            color: #3b82f6 !important;
+            background: rgba(59, 130, 246, 0.15) !important;
+            border: 1px solid rgba(59, 130, 246, 0.3) !important;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.2) !important;
+        }
+
+        body.dark-theme .new-badge:hover {
+            background: rgba(59, 130, 246, 0.25) !important;
+            border-color: rgba(59, 130, 246, 0.5) !important;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3) !important;
+        }
+
+        /* Mobile Sidebar New Badge */
+        @media (max-width: 768px) {
+            .sidebar-nav .new-badge {
+                color: #3b82f6;
+                font-size: 10px;
+                font-weight: 700;
+                background: rgba(59, 130, 246, 0.1);
+                padding: 1px 4px;
+                border-radius: 6px;
+                border: 1px solid rgba(59, 130, 246, 0.3);
+                margin-left: 4px;
+                animation: new-pulse 3s ease-in-out infinite;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            body.dark-theme .sidebar-nav .new-badge {
+                color: #3b82f6 !important;
+                background: rgba(59, 130, 246, 0.15) !important;
+                border: 1px solid rgba(59, 130, 246, 0.3) !important;
+                box-shadow: 0 0 6px rgba(59, 130, 246, 0.2) !important;
+            }
+        }
+
+        /* Mobile Navigation Toggle - Hidden by default on desktop */
+        .mobile-nav-toggle {
+            display: none !important;
+        }
+        
+        /* Ensure mobile nav toggle is hidden on desktop */
+        @media (min-width: 769px) {
+            .mobile-nav-toggle {
+                display: none !important;
+            }
+        }
+        
+        /* Additional desktop hiding rule */
+        @media (min-width: 1024px) {
+            .mobile-nav-toggle {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            left: -280px;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2000;
+            transition: left 0.3s ease;
+            box-shadow: 
+                4px 0 32px rgba(0, 0, 0, 0.1),
+                inset -1px 0 0 rgba(255, 255, 255, 0.5);
+            overflow-y: auto;
+        }
+
+        .sidebar-nav.active {
+            left: 0;
+        }
+
+        .sidebar-nav-header {
+            padding: 30px 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .sidebar-nav-menu {
+            padding: 20px 0 80px 0;
+            list-style: none;
+        }
+
+        .sidebar-nav-item {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav-item a:hover,
+        .sidebar-nav-item a.active {
+            color: var(--primary-text);
+            background: rgba(255, 255, 255, 0.3);
+            border-left-color: var(--accent-color);
+        }
+
+        .sidebar-nav-item a::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sidebar-nav-item:nth-child(1) a::before {
+            content: '📰';
+        }
+
+        .sidebar-nav-item:nth-child(2) a::before {
+            content: '👥';
+        }
+
+        .sidebar-nav-item:nth-child(3) a::before {
+            content: '📅';
+        }
+
+        /* Sidebar Theme Toggle */
+        .sidebar-theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 0 25px;
+        }
+
+        .sidebar-theme-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--secondary-text);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-theme-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--primary-text);
+            transform: translateY(-1px);
+        }
+
+        .sidebar-theme-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-theme-btn:hover .sidebar-theme-icon {
+            transform: rotate(20deg);
+        }
+
+        .sidebar-theme-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Dark theme sidebar styles */
+        body.dark-theme .sidebar-nav {
+            background: rgba(15, 15, 15, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        body.dark-theme .sidebar-nav-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .sidebar-nav-item a:hover,
+        body.dark-theme .sidebar-nav-item a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-theme .sidebar-theme-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-theme .sidebar-theme-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .dark-theme .sidebar-nav-close {
+            background: rgba(30, 30, 30, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .dark-theme .sidebar-nav-close:hover {
+            background: rgba(40, 40, 40, 0.95) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* Mobile responsive styles */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 15px 20px;
+            }
+            
+            /* Hide desktop nav on mobile */
+            .nav-menu {
+                display: none;
+            }
+            
+            /* Show mobile nav toggle on mobile */
+            .mobile-nav-toggle {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            
+            .mobile-nav-toggle:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                background: rgba(255, 255, 255, 0.95);
+            }
+            
+            .mobile-nav-icon {
+                font-size: 18px;
+                line-height: 1;
+            }
+            
+            /* Adjust header for mobile */
+            .nav-container {
+                padding: 12px 16px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 12px;
+                min-height: 60px;
+                position: relative;
+            }
+            
+            .brand-section {
+                margin-left: 0;
+                flex: 0 1 auto;
+            }
+            
+            .brand-name {
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: -0.01em;
+            }
+            
+            .brand-subtitle {
+                font-size: 11px;
+                font-weight: 400;
+                opacity: 0.7;
+                margin-top: 1px;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+            
+            .logo svg {
+                width: 26px;
+                height: 26px;
+            }
+            
+            .mobile-nav-toggle,
+            .theme-toggle {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                transition: all 0.2s ease;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: absolute;
+            }
+            
+            .mobile-nav-toggle {
+                left: 16px;
+            }
+            
+            .theme-toggle {
+                right: 16px;
+            }
+
+            .dark-theme .mobile-nav-toggle,
+            .dark-theme .theme-toggle {
+                background: rgba(30, 30, 30, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            }
+
+            .dark-theme .mobile-nav-icon {
+                color: #ffffff !important;
+            }
+
+            .mobile-nav-toggle:hover,
+            .theme-toggle:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+            .dark-theme .mobile-nav-toggle:hover,
+            .dark-theme .theme-toggle:hover {
+                background: rgba(40, 40, 40, 0.95);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+
+            .mobile-nav-icon,
+            .theme-icon {
+                font-size: 18px;
+                line-height: 1;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 10px 14px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                min-height: 56px;
+                position: relative;
+            }
+            
+            .brand-name {
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: -0.01em;
+            }
+            
+            .brand-subtitle {
+                font-size: 10px;
+                font-weight: 400;
+                opacity: 0.7;
+                margin-top: 1px;
+            }
+            
+            .logo {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                flex-shrink: 0;
+            }
+            
+            .logo svg {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .mobile-nav-toggle,
+            .theme-toggle {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: absolute;
+            }
+            
+            .mobile-nav-toggle {
+                left: 14px;
+            }
+            
+            .theme-toggle {
+                right: 14px;
+            }
+            
+            .mobile-nav-icon,
+            .theme-icon {
+                font-size: 16px;
+                line-height: 1;
+            }
+        }
+
+        /* Ensure mobile nav toggle is visible on small screens */
+        @media (max-width: 768px) {
+            .mobile-nav-toggle {
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+            }
+        }
+
+        /* Sidebar close button styles - matching index.html */
+        .sidebar-nav-close {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            margin-left: auto;
+        }
+
+        .sidebar-nav-close:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <!-- Mobile Navigation Toggle (Left) -->
+            <button class="mobile-nav-toggle" onclick="toggleMobileNav()">
+                <span class="mobile-nav-icon">☰</span>
+            </button>
+            
+            <div class="logo-section">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <div class="logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 1024 1024">
+                            <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none">
+                                <path d="M3019 8767 c-24 -13 -57 -43 -74 -66 l-30 -43 -5 -521 -5 -522 -34 -63 c-42 -77 -104 -134 -180 -164 -56 -23 -59 -23 -568 -24 -585 -1 -561 2 -618 -89 l-30 -48 -3 -561 c-2 -386 0 -573 8 -599 14 -49 65 -106 115 -128 37 -17 79 -19 584 -19 402 0 554 3 585 12 53 16 118 81 134 134 9 30 12 172 12 527 0 466 1 489 21 541 27 73 96 148 167 183 l57 28 520 5 c513 5 520 5 555 27 48 29 76 61 95 105 13 32 15 114 15 597 0 370 -4 569 -11 588 -14 38 -67 92 -108 109 -28 12 -132 14 -596 14 l-562 0 -44 -23z"/>
+                                <path d="M6020 8779 c-46 -18 -92 -61 -111 -103 -17 -38 -19 -76 -19 -599 0 -481 2 -563 15 -595 19 -44 47 -76 95 -105 35 -22 42 -22 560 -27 l525 -5 61 -32 c72 -38 127 -95 163 -172 l26 -56 5 -522 5 -521 31 -39 c17 -21 46 -47 65 -58 33 -19 55 -20 584 -23 411 -2 561 0 594 9 58 16 125 81 140 134 15 54 15 1105 0 1158 -12 44 -59 101 -103 124 -28 15 -80 17 -481 15 -477 -3 -588 4 -656 38 -63 33 -134 104 -160 163 -24 52 -24 52 -29 574 l-5 521 -30 43 c-16 23 -50 53 -74 66 l-44 23 -566 -1 c-347 0 -576 -4 -591 -10z"/>
+                                <path d="M3885 6451 c-46 -21 -101 -79 -112 -119 -5 -15 -8 -261 -8 -547 l0 -520 23 -42 c25 -47 81 -90 127 -98 17 -2 235 -7 485 -9 391 -4 462 -7 502 -21 68 -24 145 -97 179 -170 l29 -60 0 -460 c0 -306 4 -473 11 -500 15 -52 82 -119 134 -134 53 -15 984 -15 1053 -1 58 13 115 57 142 111 19 37 20 60 20 559 0 568 1 562 -58 623 -56 59 -42 58 -560 60 l-477 2 -56 26 c-73 35 -128 85 -165 151 l-29 53 -5 485 c-6 538 -3 515 -74 578 -20 17 -52 36 -73 41 -24 7 -221 11 -543 11 -467 0 -508 -2 -545 -19z"/>
+                                <path d="M1595 4355 c-51 -18 -101 -72 -115 -124 -7 -28 -10 -220 -8 -604 l3 -563 27 -41 c15 -22 44 -51 65 -64 l38 -24 525 -5 525 -5 47 -23 c75 -38 134 -96 170 -170 l33 -67 5 -515 c3 -354 9 -523 16 -540 18 -40 60 -79 106 -100 41 -19 71 -20 589 -20 387 0 556 3 580 12 53 18 87 45 116 96 l27 46 -2 579 -2 580 -22 40 c-13 23 -43 55 -66 72 l-44 30 -526 5 -527 5 -56 28 c-74 36 -140 108 -168 180 -20 56 -21 71 -21 536 0 531 -2 550 -62 608 -67 65 -51 63 -660 63 -450 -1 -560 -4 -593 -15z"/>
+                                <path d="M7466 4355 c-43 -15 -92 -58 -110 -95 -7 -17 -13 -182 -16 -535 -5 -463 -7 -514 -24 -558 -25 -66 -113 -159 -178 -188 l-53 -24 -532 -5 -531 -5 -43 -30 c-23 -16 -53 -50 -66 -74 l-23 -44 0 -571 c0 -534 2 -574 19 -611 10 -22 31 -52 47 -67 62 -57 67 -58 653 -58 343 0 550 4 574 11 44 12 101 59 125 103 15 28 18 87 22 551 l5 520 27 55 c33 68 97 134 163 169 l50 26 525 5 c477 5 528 7 557 23 44 23 72 54 94 102 17 37 19 75 19 595 l0 555 -24 52 c-17 36 -38 60 -67 80 l-43 28 -565 2 c-462 2 -573 0 -605 -12z"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="brand-section">
+                        <span class="brand-name">Sentient Hub</span>
+                        <span class="brand-subtitle">Unofficial Community Project</span>
+                    </div>
+                </a>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">📰 News</a></li>
+                    <li class="nav-item"><a href="community.html">👥 Community</a></li>
+                    <li class="nav-item"><a href="activities_calendar.html">📅 Activities Calendar <span class="new-badge">(New)</span></a></li>
+                </ul>
+            </nav>
+            
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">
+                <span class="theme-icon">🌙</span>
+            </button>
+            
+
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <a href="index.html" class="back-btn">
+                ← Back
+            </a>
+
+            <div class="hero-svg-container">
+                <img src="images/roma_article.svg" alt="ROMA Framework" class="hero-svg-image">
+            </div>
+
+            <div class="article-header">
+                <div class="article-badge" style="background: #60a5fa; color: white;">Announcement</div>
+                <div class="article-date">September 4, 2025</div>
+            </div>
+
+            <h1 class="article-title">ROMA: The Backbone for Open-Source Meta-Agents</h1>
+
+            <div class="content-section">
+                <h2 class="section-title">Introduction</h2>
+                <p class="section-text">
+                    <strong>Introducing ROMA (Recursive Open Meta-Agent)</strong>: an open-source meta-agent framework for building high-performance multi-agent systems. ROMA orchestrates simpler agents and tools to solve complex problems. At its core, <strong>ROMA provides a structure for multi-agent systems</strong>: a hierarchical, recursive task tree where parent nodes break a complex goal into subtasks, pass them down to their child nodes as context, and later aggregate their solutions in the context as results flow back up.
+                </p>
+                <p class="section-text">
+                    By dictating this structure of context flow, ROMA makes it straightforward to build agents that reliably handle medium- to long-horizon tasks requiring many steps.
+                </p>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">Example: Climate Report Generation</h2>
+                <p class="section-text">
+                    For example, you might want an agent to write you a report on the climate differences between LA and New York. A parent node could break this into specific subtasks: subtask 1 researches LA's climate, subtask 2 researches NYC's climate, utilizing specialized agents and tools like an AI search model or weather APIs. Once both subtasks are complete, the parent node creates a final comparison task that analyzes the climate differences between the two cities, then aggregates these results into a comprehensive report.
+                </p>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">Key Benefits</h2>
+                <p class="section-text">
+                    ROMA makes building high-performance multi-agent systems straightforward. With structured Pydantic inputs and outputs, <strong>the flow of context is transparent and fully traceable</strong>. Builders can see exactly how reasoning unfolds, enabling easy debugging, prompt refinement, and agent swapping.
+                </p>
+                <p class="section-text">
+                    This transparency enables fast iteration in context engineering, unlike black-box systems. Furthermore, ROMA's modular design means <strong>you can plug in any agent, tool, or model</strong> at the node level, from specialized LLM-based agents to human-in-the-loop checkpoints.
+                </p>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">ROMA Search Performance</h2>
+                <p class="section-text">
+                    To demonstrate the framework's efficacy, we built ROMA Search, an internet search agent that leverages ROMA's architecture rather than utilizing domain-specific optimizations. <strong>On the challenging subset of SEALQA benchmark known as Seal-0 – which tests complex, multi-source reasoning – ROMA Search achieves 45.6% accuracy, making it the state-of-the-art system</strong>.
+                </p>
+                <p class="section-text">
+                    This beats the previous best performer, Kimi Researcher, at 36% accuracy, and more than doubles Gemini 2.5 Pro's performance at 19.8%. Among open-source models, ROMA Search significantly outperforms the next best system, Open Deep Search (also created by Sentient), which achieves 8.9% accuracy.
+                </p>
+                <div class="agent-grid">
+                    <div class="agent-card">
+                        <div class="agent-name">ROMA Search</div>
+                        <div class="agent-description">45.6% accuracy on SEALQA Seal-0 benchmark</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-name">Kimi Researcher</div>
+                        <div class="agent-description">36% accuracy - Previous best performer</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-name">Gemini 2.5 Pro</div>
+                        <div class="agent-description">19.8% accuracy - More than doubled by ROMA</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-name">Open Deep Search</div>
+                        <div class="agent-description">8.9% accuracy - Previous open-source best</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">ROMA's Architecture: From Goals to Results</h2>
+                <p class="section-text">
+                    ROMA addresses the long-horizon challenge by providing a recursive, hierarchical structure for agent systems. Every task is represented as a node, which can either execute directly, break itself down into subtasks, or aggregate the results of its children. This tree-like structure makes the flow of context explicit, traceable, and easy to refine.
+                </p>
+                
+                <div class="agent-grid">
+                    <div class="agent-card">
+                        <div class="agent-name">1. Atomizer</div>
+                        <div class="agent-description">Assess the task - determines whether the task is simple enough for a single agent to complete, or whether it needs to be broken down</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-name">2. Planner</div>
+                        <div class="agent-description">Decompose into subtasks - splits the goal into simpler pieces and creates child nodes</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-name">3. Executors</div>
+                        <div class="agent-description">Perform the subtasks - call the appropriate tools/agents and pass outputs to dependent subtasks</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-name">4. Aggregators</div>
+                        <div class="agent-description">Combine results - collect child outputs, verify consistency, and synthesize the final answer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">Ready to build the future of AI agents?</h2>
+                <p class="section-text">
+                    <strong>ROMA Search is just the beginning</strong>. We've made it open-source and extensible so you can push the boundaries of what's possible.
+                </p>
+                <p class="section-text">
+                    <strong>For Builders</strong>: Start experimenting with building agents in ROMA. Swap in different agents, test multi-modal capabilities, or customize prompts to create agents that can create anything from creative content like comics and podcasts to analytical work like research reports.
+                </p>
+                <p class="section-text">
+                    <strong>For Researchers</strong>: Advance the field by building on ROMA's foundation. Our transparent stage tracing gives you insights into agent interactions and context flow – perfect for developing next-generation meta-agent architectures.
+                </p>
+                <p class="section-text">
+                    While proprietary systems advance at the pace of a single company, ROMA evolves with the entire community's collective efforts. <strong>Get started with ROMA today</strong>:
+                </p>
+                
+                <div class="agent-grid">
+                    <div class="agent-card">
+                        <div class="agent-name">GitHub Repository</div>
+                        <div class="agent-description">https://github.com/sentient-agi/ROMA</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-name">Video Presentation</div>
+                        <div class="agent-description">https://youtu.be/ghoYOq1bSE4</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Mobile Sidebar Navigation -->
+    <div class="sidebar-overlay" onclick="closeMobileNav()"></div>
+    <nav class="sidebar-nav" id="sidebarNav">
+        <div class="sidebar-nav-header">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 1024 1024">
+                        <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none">
+                            <path d="M3019 8767 c-24 -13 -57 -43 -74 -66 l-30 -43 -5 -521 -5 -522 -34 -63 c-42 -77 -104 -134 -180 -164 -56 -23 -59 -23 -568 -24 -585 -1 -561 2 -618 -89 l-30 -48 -3 -561 c-2 -386 0 -573 8 -599 14 -49 65 -106 115 -128 37 -17 79 -19 584 -19 402 0 554 3 585 12 53 16 118 81 134 134 9 30 12 172 12 527 0 466 1 489 21 541 27 73 96 148 167 183 l57 28 520 5 c513 5 520 5 555 27 48 29 76 61 95 105 13 32 15 114 15 597 0 370 -4 569 -11 588 -14 38 -67 92 -108 109 -28 12 -132 14 -596 14 l-562 0 -44 -23z"/>
+                            <path d="M6020 8779 c-46 -18 -92 -61 -111 -103 -17 -38 -19 -76 -19 -599 0 -481 2 -563 15 -595 19 -44 47 -76 95 -105 35 -22 42 -22 560 -27 l525 -5 61 -32 c72 -38 127 -95 163 -172 l26 -56 5 -522 5 -521 31 -39 c17 -21 46 -47 65 -58 33 -19 55 -20 584 -23 411 -2 561 0 594 9 58 16 125 81 140 134 15 54 15 1105 0 1158 -12 44 -59 101 -103 124 -28 15 -80 17 -481 15 -477 -3 -588 4 -656 38 -63 33 -134 104 -160 163 -24 52 -24 52 -29 574 l-5 521 -30 43 c-16 23 -50 53 -74 66 l-44 23 -566 -1 c-347 0 -576 -4 -591 -10z"/>
+                            <path d="M3885 6451 c-46 -21 -101 -79 -112 -119 -5 -15 -8 -261 -8 -547 l0 -520 23 -42 c25 -47 81 -90 127 -98 17 -2 235 -7 485 -9 391 -4 462 -7 502 -21 68 -24 145 -97 179 -170 l29 -60 0 -460 c0 -306 4 -473 11 -500 15 -52 82 -119 134 -134 53 -15 984 -15 1053 -1 58 13 115 57 142 111 19 37 20 60 20 559 0 568 1 562 -58 623 -56 59 -42 58 -560 60 l-477 2 -56 26 c-73 35 -128 85 -165 151 l-29 53 -5 485 c-6 538 -3 515 -74 578 -20 17 -52 36 -73 41 -24 7 -221 11 -543 11 -467 0 -508 -2 -545 -19z"/>
+                            <path d="M1595 4355 c-51 -18 -101 -72 -115 -124 -7 -28 -10 -220 -8 -604 l3 -563 27 -41 c15 -22 44 -51 65 -64 l38 -24 525 -5 525 -5 47 -23 c75 -38 134 -96 170 -170 l33 -67 5 -515 c3 -354 9 -523 16 -540 18 -40 60 -79 106 -100 41 -19 71 -20 589 -20 387 0 556 3 580 12 53 18 87 45 116 96 l27 46 -2 579 -2 580 -22 40 c-13 23 -43 55 -66 72 l-44 30 -526 5 -527 5 -56 28 c-74 36 -140 108 -168 180 -20 56 -21 71 -21 536 0 531 -2 550 -62 608 -67 65 -51 63 -660 63 -450 -1 -560 -4 -593 -15z"/>
+                            <path d="M7466 4355 c-43 -15 -92 -58 -110 -95 -7 -17 -13 -182 -16 -535 -5 -463 -7 -514 -24 -558 -25 -66 -113 -159 -178 -188 l-53 -24 -532 -5 -531 -5 -43 -30 c-23 -16 -53 -50 -66 -74 l-23 -44 0 -571 c0 -534 2 -574 19 -611 10 -22 31 -52 47 -67 62 -57 67 -58 653 -58 343 0 550 4 574 11 44 12 101 59 125 103 15 28 18 87 22 551 l5 520 27 55 c33 68 97 134 163 169 l50 26 525 5 c477 5 528 7 557 23 44 23 72 54 94 102 17 37 19 75 19 595 l0 555 -24 52 c-17 36 -38 60 -67 80 l-43 28 -565 2 c-462 2 -573 0 -605 -12z"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="brand-section">
+                    <span class="brand-name">Sentient Hub</span>
+                    <span class="brand-subtitle">Navigation</span>
+                </div>
+            </div>
+            <button class="sidebar-nav-close" onclick="closeMobileNav()">
+                <span>✕</span>
+            </button>
+        </div>
+        <ul class="sidebar-nav-menu">
+            <li class="sidebar-nav-item">
+                <a href="index.html">News</a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="community.html">Community</a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="activities_calendar.html">Activities Calendar <span class="new-badge">(New)</span></a>
+            </li>
+        </ul>
+        
+        <!-- Theme Toggle in Sidebar -->
+        <div class="sidebar-theme-toggle">
+            <button class="sidebar-theme-btn" onclick="toggleTheme()">
+                <span class="sidebar-theme-icon">🌙</span>
+                <span class="sidebar-theme-text">Dark Theme</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Theme functionality
+        function toggleTheme() {
+            const body = document.body;
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+            const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+            
+            // Prevent multiple rapid clicks
+            if (body.classList.contains('theme-switching')) {
+                return;
+            }
+            
+            body.classList.add('theme-switching');
+            html.classList.add('theme-switching');
+            
+            const isDark = body.classList.contains('dark-theme');
+            let currentTheme = 'light';
+            
+            // Force immediate theme application to prevent partial changes
+            if (isDark) {
+                // Switch to light theme
+                currentTheme = 'light';
+                
+                // Remove dark theme from all elements simultaneously
+                body.classList.remove('dark-theme');
+                html.classList.remove('dark-theme');
+                
+                // Force immediate DOM update for iOS/macOS
+                body.offsetHeight;
+                html.offsetHeight;
+                
+                if (themeIcon) {
+                    themeIcon.classList.add('changing');
+                    themeIcon.textContent = '🌙';
+                }
+                if (sidebarThemeIcon) {
+                    sidebarThemeIcon.classList.add('changing');
+                    sidebarThemeIcon.textContent = '🌙';
+                }
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+            } else {
+                // Switch to dark theme
+                currentTheme = 'dark';
+                
+                // Add dark theme to all elements simultaneously
+                body.classList.add('dark-theme');
+                html.classList.add('dark-theme');
+                
+                // Force immediate DOM update for iOS/macOS
+                body.offsetHeight;
+                html.offsetHeight;
+                
+                if (themeIcon) {
+                    themeIcon.classList.add('changing');
+                    themeIcon.textContent = '☀️';
+                }
+                if (sidebarThemeIcon) {
+                    sidebarThemeIcon.classList.add('changing');
+                    sidebarThemeIcon.textContent = '☀️';
+                }
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+            }
+            
+            // Save theme to localStorage
+            localStorage.setItem('theme', currentTheme);
+            
+            // Broadcast theme change to other tabs/windows
+            if (typeof BroadcastChannel !== 'undefined') {
+                try {
+                    const channel = new BroadcastChannel('theme-sync');
+                    channel.postMessage({
+                        type: 'theme_change',
+                        theme: currentTheme,
+                        timestamp: Date.now()
+                    });
+                } catch (error) {
+                    console.log('BroadcastChannel not available:', error.message);
+                }
+            }
+            
+            // Force another DOM update to ensure all changes are applied
+            requestAnimationFrame(() => {
+                body.offsetHeight;
+                html.offsetHeight;
+            });
+            
+            // Remove switching flag after a short delay
+            setTimeout(() => {
+                body.classList.remove('theme-switching');
+                html.classList.remove('theme-switching');
+                
+                // Remove changing class from icons after animation
+                if (themeIcon) themeIcon.classList.remove('changing');
+                if (sidebarThemeIcon) sidebarThemeIcon.classList.remove('changing');
+            }, 300);
+        }
+
+        // Enhanced theme preload with proper state management for iOS/macOS
+        function preloadThemeState() {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                const currentTheme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+                
+                // Only apply if there's a saved theme and it's different from current
+                if (savedTheme && savedTheme !== currentTheme) {
+                    console.log('Preloading theme:', savedTheme);
+                    
+                    if (savedTheme === 'dark') {
+                        document.documentElement.classList.add('dark-theme');
+                        document.body.classList.add('dark-theme');
+                    } else {
+                        document.documentElement.classList.remove('dark-theme');
+                        document.body.classList.remove('dark-theme');
+                    }
+                    
+                    // Force immediate DOM update for iOS/macOS
+                    document.body.offsetHeight;
+                    document.documentElement.offsetHeight;
+                }
+            } catch (error) {
+                console.log('Error in preloadThemeState:', error.message);
+            }
+        }
+
+        // Apply theme immediately when script loads
+        preloadThemeState();
+
+        // Enhanced event listeners for theme consistency
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme is already applied by preloadThemeState, just update icons
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('themeIcon');
+            const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+            const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+            
+            // Ensure theme is properly applied to both html and body
+            const html = document.documentElement;
+            if (savedTheme === 'dark') {
+                html.classList.add('dark-theme');
+                document.body.classList.add('dark-theme');
+                if (themeIcon) themeIcon.textContent = '☀️';
+                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '☀️';
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+            } else {
+                html.classList.remove('dark-theme');
+                document.body.classList.remove('dark-theme');
+                if (themeIcon) themeIcon.textContent = '🌙';
+                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '🌙';
+                if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+            }
+            
+            // Force immediate DOM update for iOS/macOS
+            document.body.offsetHeight;
+            html.offsetHeight;
+            
+            // Additional theme verification for iOS/macOS
+            setTimeout(() => {
+                const currentTheme = localStorage.getItem('theme');
+                if (currentTheme === 'dark') {
+                    if (!html.classList.contains('dark-theme')) html.classList.add('dark-theme');
+                    if (!document.body.classList.contains('dark-theme')) document.body.classList.add('dark-theme');
+                } else {
+                    if (html.classList.contains('dark-theme')) html.classList.remove('dark-theme');
+                    if (document.body.classList.contains('dark-theme')) document.body.classList.remove('dark-theme');
+                }
+                
+                // Force final DOM update
+                document.body.offsetHeight;
+                html.offsetHeight;
+            }, 100);
+        });
+
+        // Enhanced storage change listener for cross-tab sync
+        window.addEventListener('storage', function(event) {
+            try {
+                if (event.key === 'theme') {
+                    console.log('Theme changed in other tab, syncing...');
+                    const newTheme = event.newValue;
+                    
+                    // Apply theme immediately to all elements without delay
+                    if (newTheme === 'dark') {
+                        document.documentElement.classList.add('dark-theme');
+                        document.body.classList.add('dark-theme');
+                    } else {
+                        document.documentElement.classList.remove('dark-theme');
+                        document.body.classList.remove('dark-theme');
+                    }
+                    
+                    // Force immediate DOM update for iOS/macOS
+                    document.body.offsetHeight;
+                    document.documentElement.offsetHeight;
+                    
+                    // Update icons after a short delay to ensure DOM is ready
+                    setTimeout(() => {
+                        const themeIcon = document.getElementById('themeIcon');
+                        const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+                        const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+                        
+                        if (newTheme === 'dark') {
+                            if (themeIcon) themeIcon.textContent = '☀️';
+                            if (sidebarThemeIcon) sidebarThemeIcon.textContent = '☀️';
+                            if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+                        } else {
+                            if (themeIcon) themeIcon.textContent = '🌙';
+                            if (sidebarThemeIcon) sidebarThemeIcon.textContent = '🌙';
+                            if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+                        }
+                    }, 50);
+                }
+            } catch (error) {
+                console.log('Error in storage event:', error.message);
+            }
+        });
+
+        // Listen for BroadcastChannel messages for real-time sync
+        if (typeof BroadcastChannel !== 'undefined') {
+            try {
+                const channel = new BroadcastChannel('theme-sync');
+                channel.onmessage = function(event) {
+                    if (event.data.type === 'theme_change') {
+                        console.log('Theme changed via BroadcastChannel, syncing...');
+                        const newTheme = event.data.theme;
+                        
+                        // Apply theme immediately to all elements
+                        if (newTheme === 'dark') {
+                            document.documentElement.classList.add('dark-theme');
+                            document.body.classList.add('dark-theme');
+                        } else {
+                            document.documentElement.classList.remove('dark-theme');
+                            document.body.classList.remove('dark-theme');
+                        }
+                        
+                        // Force immediate DOM update for iOS/macOS
+                        document.body.offsetHeight;
+                        document.documentElement.offsetHeight;
+                        
+                        // Update icons after a short delay to ensure DOM is ready
+                        setTimeout(() => {
+                            const themeIcon = document.getElementById('themeIcon');
+                            const sidebarThemeIcon = document.querySelector('.sidebar-theme-icon');
+                            const sidebarThemeText = document.querySelector('.sidebar-theme-text');
+                            
+                            if (newTheme === 'dark') {
+                                if (themeIcon) themeIcon.textContent = '☀️';
+                                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '☀️';
+                                if (sidebarThemeText) sidebarThemeText.textContent = 'Light Theme';
+                            } else {
+                                if (themeIcon) themeIcon.textContent = '🌙';
+                                if (sidebarThemeIcon) sidebarThemeIcon.textContent = '🌙';
+                                if (sidebarThemeText) sidebarThemeText.textContent = 'Dark Theme';
+                            }
+                        }, 50);
+                    }
+                };
+            } catch (error) {
+                console.log('BroadcastChannel not available:', error.message);
+            }
+        }
+
+        // Immediately apply theme to prevent flash
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+        })();
+
+        // Sidebar functionality
+        function toggleMobileNav() {
+            const sidebar = document.getElementById('sidebarNav');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent body scroll when sidebar is open
+            if (sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeMobileNav() {
+            const sidebar = document.getElementById('sidebarNav');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close sidebar when clicking on a link
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav-item a');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    closeMobileNav();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
